@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMDE Live Workplace — Team Collaboration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080810;
+      --bg-deep: #050508;
+      --bg-surface: #0d0d16;
+      --fg: #e8e8f0;
+      --fg-muted: #5a5a7a;
+      --accent: #00ff88;
+      --accent-dim: #00cc6a;
+      --accent-glow: rgba(0, 255, 136, 0.35);
+      --warning: #ffaa00;
+      --error: #ff3366;
+      --info: #00aaff;
+      --card: #12121e;
+      --border: #24243a;
+      --border-bright: #343454;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .bg-grid {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(0,255,136,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0,170,255,0.03) 0%, transparent 50%),
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+    }
+    .glow { text-shadow: 0 0 20px var(--accent-glow); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+      color: var(--bg-deep);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--accent-glow); }
+    .btn-secondary { background: linear-gradient(135deg, var(--info), #0088cc); }
+    .btn-danger { background: linear-gradient(135deg, var(--error), #cc2255); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Workplace Canvas */
+    #workplace {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+    }
+
+    /* UI Panels */
+    .panel {
+      position: fixed;
+      background: rgba(10,10,20,0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      z-index: 10;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,255,136,0.1);
+    }
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+    }
+    .panel-title { font-weight: 700; font-size: 0.95rem; }
+    .panel-close { background: none; border: none; color: var(--fg-muted); cursor: pointer; padding: 0.25rem; }
+    .panel-close:hover { color: var(--error); }
+    .panel-body { padding: 1rem; max-height: 500px; overflow-y: auto; }
+
+    #chat-panel { top: 20px; right: 20px; width: 380px; max-height: 70vh; }
+    #status-panel { bottom: 20px; left: 20px; width: 320px; max-height: 40vh; }
+    #task-panel { top: 20px; left: 20px; width: 300px; max-height: 50vh; }
+    #skills-panel { bottom: 20px; right: 20px; width: 340px; max-height: 50vh; }
+
+    /* Agent Status Cards */
+    .agent-mini {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.6rem; border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+      transition: all 0.2s;
+    }
+    .agent-mini.active { border-color: var(--accent); background: rgba(0,255,136,0.05); }
+    .agent-mini.meeting { border-color: var(--info); background: rgba(0,170,255,0.05); }
+    .agent-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; }
+    .agent-info { flex: 1; min-width: 0; }
+    .agent-name { font-weight: 600; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .agent-role { font-size: 0.65rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .agent-state { font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--bg-deep); }
+    .state-working { color: var(--accent); border: 1px solid var(--accent); }
+    .state-meeting { color: var(--info); border: 1px solid var(--info); }
+    .state-idle { color: var(--fg-muted); border: 1px solid var(--border); }
+    .state-resting { color: var(--warning); border: 1px solid var(--warning); }
+
+    /* Chat Messages */
+    .chat-log { display: flex; flex-direction: column; gap: 0.5rem; }
+    .chat-msg {
+      display: flex; gap: 0.5rem; animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .chat-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+    .chat-bubble {
+      flex: 1; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.5rem 0.75rem; max-width: 240px;
+    }
+    .chat-sender { font-size: 0.65rem; font-weight: 600; color: var(--accent); margin-bottom: 0.2rem; }
+    .chat-text { font-size: 0.75rem; line-height: 1.4; color: var(--fg); }
+    .chat-time { font-size: 0.55rem; color: var(--fg-muted); margin-top: 0.2rem; text-align: right; }
+    .chat-system { border-color: var(--warning); }
+    .chat-system .chat-sender { color: var(--warning); }
+
+    /* Task List */
+    .task-item {
+      padding: 0.6rem; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 0.4rem;
+    }
+    .task-item.active { border-color: var(--accent); background: rgba(0,255,136,0.05); }
+    .task-header { display: flex; justify-content: space-between; margin-bottom: 0.3rem; }
+    .task-title { font-weight: 600; font-size: 0.75rem; }
+    .task-team { font-size: 0.6rem; color: var(--accent); text-transform: uppercase; }
+    .task-progress { height: 4px; background: var(--bg-deep); border-radius: 2px; overflow: hidden; }
+    .task-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--info)); border-radius: 2px; transition: width 0.5s; }
+
+    /* Skills Display */
+    .skill-category { margin-bottom: 0.75rem; }
+    .skill-cat-title { font-size: 0.65rem; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 0.4rem; letter-spacing: 0.5px; }
+    .skill-tags { display: flex; flex-wrap: gap: 0.3rem; }
+    .skill-tag {
+      font-size: 0.6rem; padding: 0.2rem 0.5rem; border-radius: 4px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--fg-muted); transition: all 0.2s;
+    }
+    .skill-tag.active { background: rgba(0,255,136,0.15); border-color: var(--accent); color: var(--accent); }
+    .skill-tag.tool { border-color: var(--warning); color: var(--warning); }
+    .skill-tag.tool.active { background: rgba(255,170,0,0.15); color: var(--warning); }
+
+    /* Notifications */
+    .notification {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--card); border: 1px solid var(--accent); border-radius: 10px;
+      padding: 1rem 1.5rem; z-index: 100; display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 10px 40px rgba(0,255,136,0.2);
+      opacity: 0; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .notification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      #chat-panel, #skills-panel { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-grid">
+  <!-- Workplace Canvas -->
+  <canvas id="workplace"></canvas>
+
+  <!-- Chat Panel -->
+  <div id="chat-panel" class="panel">
+    <div class="panel-header">
+      <span class="panel-title">💬 Team Chat</span>
+      <button class="panel-close" onclick="togglePanel('chat-panel')">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="chat-log mono" id="chatLog"></div>
+    </div>
+  </div>
+
+  <!-- Status Panel -->
+  <div id="status-panel" class="panel">
+    <div class="panel-header">
+      <span class="panel-title">👥 Active Agents</span>
+      <button class="panel-close" onclick="togglePanel('status-panel')">×</button>
+    </div>
+    <div class="panel-body" id="agentStatus"></div>
+  </div>
+
+  <!-- Task Panel -->
+  <div id="task-panel" class="panel">
+    <div class="panel-header">
+      <span class="panel-title">📋 Current Tasks</span>
+      <button class="panel-close" onclick="togglePanel('task-panel')">×</button>
+    </div>
+    <div class="panel-body" id="taskList"></div>
+  </div>
+
+  <!-- Skills Panel -->
+  <div id="skills-panel" class="panel">
+    <div class="panel-header">
+      <span class="panel-title">🛠️ Active Skills & Tools</span>
+      <button class="panel-close" onclick="togglePanel('skills-panel')">×</button>
+    </div>
+    <div class="panel-body" id="skillsList"></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="fixed top-4 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="mainControls">
+    <button class="btn" onclick="startWorkflow()">▶ Start Workflow</button>
+    <button class="btn btn-secondary" onclick="pauseWorkflow()">⏸ Pause</button>
+    <button class="btn btn-danger" onclick="resetWorkflow()">⟲ Reset</button>
+    <button class="btn" onclick="triggerMeeting()">🤝 Call Meeting</button>
+  </div>
+
+  <!-- Notifications -->
+  <div class="notification" id="notification">
+    <span id="notifText"></span>
+  </div>
+
+  <script>
+    // ==================== AGENT DEFINITIONS ====================
+    const agents = [
+      { id: 'chief-architect', name: 'Chief Architect', role: 'Architecture Lead', team: 'Architecture', color: '#ffaa00', x: 150, y: 180, desk: 'corner-office' },
+      { id: 'lead-developer', name: 'Lead Developer', role: 'Dev Lead', team: 'Development', color: '#00aaff', x: 400, y: 180, desk: 'dev-station' },
+      { id: 'research-agent', name: 'Research Agent', role: 'Research Lead', team: 'Research', color: '#aa00ff', x: 650, y: 180, desk: 'research-desk' },
+      { id: 'qa-agent', name: 'QA Agent', role: 'QA Lead', team: 'Quality', color: '#00ff88', x: 900, y: 180, desk: 'qa-lab' },
+      { id: 'security-agent', name: 'Security Agent', role: 'Sec Lead', team: 'Security', color: '#ff3366', x: 1150, y: 180, desk: 'sec-room' },
+      { id: 'automation-engineer', name: 'Automation Eng', role: 'Auto Lead', team: 'Automation', color: '#ff8800', x: 280, y: 420, desk: 'auto-station' },
+      { id: 'documentation-agent', name: 'Doc Agent', role: 'Doc Lead', team: 'Documentation', color: '#88ff00', x: 530, y: 420, desk: 'doc-desk' },
+      { id: 'memory-manager', name: 'Memory Mgr', role: 'Infra Lead', team: 'Infrastructure', color: '#00ffcc', x: 780, y: 420, desk: 'infra-room' },
+      { id: 'integration-engineer', name: 'Integration Eng', role: 'Integration', team: 'Integration', color: '#ff00aa', x: 1030, y: 420, desk: 'int-desk' },
+    ];
+
+    // ==================== SKILLS & TOOLS ====================
+    const skillCategories = {
+      'Architecture & Design': ['architecture-decision-records', 'system-design', 'technical-planning', 'hexagonal-architecture', 'clean-architecture'],
+      'Development': ['coding-standards', 'test-driven-development', 'code-review', 'dependency-management', 'refactor-cleaner', 'git-workflow'],
+      'Research': ['deep-research', 'github-ops', 'search-first', 'repo-scan', 'iterative-retrieval', 'exa-search'],
+      'Quality & Testing': ['python-testing', 'javascript-testing', 'e2e-testing', 'verification-loop', 'verification-before-completion', 'benchmark'],
+      'Security': ['security-review', 'security-scan', 'dependency-audit', 'hipaa-compliance', 'security-bounty-hunter'],
+      'Automation': ['autonomous-loops', 'dynamic-workflow-mode', 'orchestration', 'continuous-agent-loop', 'workflow-authoring'],
+      'Documentation': ['documentation-lookup', 'writing-skills', 'docs-governance', 'living-docs-governance'],
+      'Infrastructure': ['unified-memory', 'knowledge-ops', 'content-hash-cache-pattern', 'config-health'],
+      'Integration': ['mcp-server-patterns', 'api-connector-builder', 'github-ops', 'plugin-configuration', 'api-design'],
+      'AI/ML': ['ai-first-engineering', 'ml-adoption-playbook', 'pytorch-patterns', 'cost-aware-llm-pipeline'],
+      'Video/Media': ['fal-ai-media', 'flux-best-practices', 'heygen', 'avatar-video', 'create-video', 'ai-video-gen', 'remotion', 'manim-video', 'tasteforge-video'],
+      '3D/Viz': ['threejs-fundamentals', 'threejs-animation', 'threejs-geometry', 'threejs-lighting', 'threejs-materials', 'threejs-shaders', 'threejs-postprocessing', 'd3-viz', 'beautiful-mermaid', 'framer-motion'],
+    };
+
+    const tools = ['fal_media.py', 'atlas_client.py', 'cost_tracker.py', 'tool_registry.py', 'base_tool.py', 'minicut_tool.py'];
+
+    // ==================== WORKFLOW STATES ====================
+    const STATES = {
+      IDLE: 'idle',
+      WORKING: 'working',
+      MEETING: 'meeting',
+      RESTING: 'resting',
+      MOVING: 'moving',
+      CHATTING: 'chatting'
+    };
+
+    const TEAMS = {
+      Architecture: ['chief-architect', 'research-agent', 'security-agent'],
+      Development: ['lead-developer', 'integration-engineer'],
+      Research: ['research-agent', 'documentation-agent'],
+      Quality: ['qa-agent', 'security-agent'],
+      Automation: ['automation-engineer', 'memory-manager', 'lead-developer'],
+      FullProject: agents.map(a => a.id)
+    };
+
+    // ==================== WORKPLACE RENDERER ====================
+    class WorkplaceRenderer {
+      constructor() {
+        this.canvas = document.getElementById('workplace');
+        this.ctx = this.canvas.getContext('2d');
+        this.agents = agents.map(a => ({ ...a, state: STATES.IDLE, frame: 0, targetX: a.x, targetY: a.y, chatBubble: null, energy: 100, task: null }));
+        this.time = 0;
+        this.running = false;
+        this.workflowStep = 0;
+        this.currentTask = null;
+        this.meetingActive = false;
+        this.meetingCenter = { x: 640, y: 300 };
+        this.chatMessages = [];
+        this.tasks = [];
+        this.activeSkills = new Set();
+        this.activeTools = new Set();
+        this.particles = [];
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        this.loop();
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      startWorkflow() {
+        if (this.running) return;
+        this.running = true;
+        this.workflowStep = 0;
+        this.executeWorkflow();
+      }
+
+      pauseWorkflow() { this.running = false; }
+
+      resetWorkflow() {
+        this.running = false;
+        this.workflowStep = 0;
+        this.currentTask = null;
+        this.tasks = [];
+        this.chatMessages = [];
+        this.agents.forEach(a => { a.state = STATES.IDLE; a.task = null; a.targetX = a.x; a.targetY = a.y; });
+        this.activeSkills.clear();
+        this.activeTools.clear();
+        this.updatePanels();
+        this.addChat('system', 'Workflow reset. Ready for new task.', true);
+      }
+
+      triggerMeeting() {
+        this.meetingActive = true;
+        this.agents.forEach(a => {
+          a.targetX = this.meetingCenter.x + (Math.random() - 0.5) * 120;
+          a.targetY = this.meetingCenter.y + (Math.random() - 0.5) * 80;
+          a.state = STATES.MOVING;
+        });
+        setTimeout(() => {
+          this.agents.forEach(a => a.state = STATES.MEETING);
+          this.addChat('system', '🤝 Team meeting started! All agents gathering.', true);
+        }, 2000);
+        setTimeout(() => {
+          this.endMeeting();
+        }, 10000);
+      }
+
+      endMeeting() {
+        this.meetingActive = false;
+        this.agents.forEach(a => {
+          a.targetX = a.x; a.targetY = a.y; a.state = STATES.MOVING;
+        });
+        setTimeout(() => {
+          this.agents.forEach(a => a.state = STATES.IDLE);
+          this.addChat('system', 'Meeting concluded. Agents returning to work.', true);
+        }, 2000);
+      }
+
+      async executeWorkflow() {
+        const steps = [
+          { name: 'Task Received', agent: 'memory-manager', skill: 'unified-memory', duration: 1500, msg: '📥 Loading project context...' },
+          { name: 'Planning', agent: 'chief-architect', skill: 'technical-planning', duration: 3000, msg: '🏛️ Chief Architect decomposing task...' },
+          { name: 'Architecture Review', team: 'Architecture', skills: ['system-design', 'security-review'], duration: 4000, msg: '🏗️ Architecture team reviewing specs...' },
+          { name: 'Research Phase', team: 'Research', skills: ['deep-research', 'github-ops'], duration: 3500, msg: '🔬 Research team gathering data...' },
+          { name: 'Implementation', team: 'Development', skills: ['coding-standards', 'test-driven-development'], duration: 5000, msg: '💻 Development team implementing...' },
+          { name: 'Integration', agent: 'integration-engineer', skill: 'api-connector-builder', duration: 2500, msg: '🔗 Integration Engineer connecting APIs...' },
+          { name: 'QA Testing', team: 'Quality', skills: ['e2e-testing', 'verification-loop'], duration: 3000, msg: '✅ QA + Security running tests...' },
+          { name: 'Documentation', agent: 'documentation-agent', skill: 'writing-skills', duration: 2000, msg: '📝 Documentation Agent recording...' },
+          { name: 'Memory Persist', agent: 'memory-manager', skill: 'knowledge-ops', duration: 1500, msg: '💾 Persisting to registry...' },
+        ];
+
+        this.currentTask = { name: 'Build IMDE Team Dashboard', progress: 0 };
+        this.tasks = steps.map((s, i) => ({ ...s, id: i, progress: 0, status: 'pending' }));
+        this.addChat('system', '🚀 Starting workflow: Build IMDE Team Dashboard', true);
+        this.updatePanels();
+
+        for (let i = 0; i < steps.length && this.running; i++) {
+          this.workflowStep = i;
+          const step = steps[i];
+          this.tasks[i].status = 'active';
+          this.currentTask.progress = (i / steps.length) * 100;
+
+          if (step.agent) {
+            const ag = this.agents.find(a => a.id === step.agent);
+            if (ag) { ag.state = STATES.WORKING; ag.task = step.name; this.activateSkill(step.skill); }
+          } else if (step.team) {
+            TEAMS[step.team].forEach(id => {
+              const ag = this.agents.find(a => a.id === id);
+              if (ag) { ag.state = STATES.WORKING; ag.task = step.name; }
+            });
+            step.skills?.forEach(s => this.activateSkill(s));
+          }
+
+          this.addChat(step.agent || step.team, step.msg);
+          this.updatePanels();
+
+          // Simulate work with progress
+          const frames = 30;
+          for (let f = 0; f < frames && this.running; f++) {
+            this.tasks[i].progress = (f / frames) * 100;
+            this.currentTask.progress = ((i + f/frames) / steps.length) * 100;
+            this.updatePanels();
+            await this.sleep(step.duration / frames);
+          }
+
+          if (step.agent) {
+            const ag = this.agents.find(a => a.id === step.agent);
+            if (ag) ag.state = STATES.IDLE;
+          } else if (step.team) {
+            TEAMS[step.team].forEach(id => {
+              const ag = this.agents.find(a => a.id === id);
+              if (ag) ag.state = STATES.IDLE;
+            });
+          }
+          this.tasks[i].status = 'done';
+          this.tasks[i].progress = 100;
+        }
+
+        if (this.running) {
+          this.currentTask.progress = 100;
+          this.addChat('system', '🎉 Workflow complete! All tasks delivered.', true);
+          showNotification('✅ Workflow Complete: IMDE Team Dashboard delivered!');
+          setTimeout(() => this.triggerMeeting(), 2000);
+        }
+        this.running = false;
+        this.updatePanels();
+      }
+
+      activateSkill(skill) { this.activeSkills.add(skill); setTimeout(() => this.activeSkills.delete(skill), 5000); }
+      activateTool(tool) { this.activeTools.add(tool); setTimeout(() => this.activeTools.delete(tool), 3000); }
+
+      addChat(sender, text, isSystem = false) {
+        const agent = this.agents.find(a => a.id === sender);
+        this.chatMessages.push({
+          sender: isSystem ? 'SYSTEM' : sender,
+          name: isSystem ? 'System' : agent?.name || sender,
+          color: agent?.color || (isSystem ? '#ffaa00' : '#00ff88'),
+          text,
+          time: new Date().toLocaleTimeString(),
+          isSystem
+        });
+        if (this.chatMessages.length > 30) this.chatMessages.shift();
+        this.updateChat();
+      }
+
+      updateChat() {
+        const el = document.getElementById('chatLog');
+        el.innerHTML = this.chatMessages.map(m => `
+          <div class="chat-msg ${m.isSystem ? 'chat-system' : ''}">
+            <div class="chat-avatar" style="background: ${m.color}"></div>
+            <div class="chat-bubble">
+              <div class="chat-sender">${m.name}</div>
+              <div class="chat-text">${m.text}</div>
+              <div class="chat-time">${m.time}</div>
+            </div>
+          </div>
+        `).join('');
+        el.scrollTop = el.scrollHeight;
+      }
+
+      updatePanels() {
+        // Agent Status
+        const statusEl = document.getElementById('agentStatus');
+        statusEl.innerHTML = this.agents.map(a => {
+          const stateLabels = { idle: '💤 Idle', working: '⚡ Working', meeting: '🤝 Meeting', resting: '😴 Resting', moving: '🚶 Moving' };
+          const stateClass = { idle: 'state-idle', working: 'state-working', meeting: 'state-meeting', resting: 'state-resting', moving: 'state-working' };
+          const isActive = a.state === STATES.WORKING || a.state === STATES.MEETING;
+          return `
+            <div class="agent-mini ${isActive ? 'active' : ''} ${a.state === STATES.MEETING ? 'meeting' : ''}">
+              <div class="agent-avatar" style="background: linear-gradient(135deg, ${a.color}, ${a.color}aa)"></div>
+              <div class="agent-info">
+                <div class="agent-name">${a.name}</div>
+                <div class="agent-role">${a.role} · ${a.team}</div>
+              </div>
+              <span class="agent-state ${stateClass[a.state]}">${stateLabels[a.state]}</span>
+            </div>
+          `;
+        }).join('');
+
+        // Tasks
+        const taskEl = document.getElementById('taskList');
+        taskEl.innerHTML = this.tasks.map(t => `
+          <div class="task-item ${t.status === 'active' ? 'active' : ''}">
+            <div class="task-header">
+              <span class="task-title">${t.name}</span>
+              <span class="task-team">${t.team || t.agent || ''}</span>
+            </div>
+            <div class="task-progress"><div class="task-bar" style="width: ${t.progress}%"></div></div>
+          </div>
+        `).join('');
+
+        // Skills
+        const skillsEl = document.getElementById('skillsList');
+        skillsEl.innerHTML = Object.entries(skillCategories).map(([cat, skills]) => `
+          <div class="skill-category">
+            <div class="skill-cat-title">${cat}</div>
+            <div class="skill-tags">
+              ${skills.map(s => `<span class="skill-tag ${this.activeSkills.has(s) ? 'active' : ''}">${s}</span>`).join('')}
+            </div>
+          </div>
+        `).join('') + `
+          <div class="skill-category">
+            <div class="skill-cat-title">OpenMontage Tools</div>
+            <div class="skill-tags">
+              ${tools.map(t => `<span class="skill-tag tool ${this.activeTools.has(t) ? 'active' : ''}">${t}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+      loop() {
+        this.time += 0.016;
+        this.updateAgents();
+        this.updateParticles();
+        this.render();
+        requestAnimationFrame(() => this.loop());
+      }
+
+      updateAgents() {
+        this.agents.forEach(a => {
+          // Move towards target
+          const dx = a.targetX - a.x;
+          const dy = a.targetY - a.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist > 2) {
+            a.x += dx * 0.05;
+            a.y += dy * 0.05;
+            if (a.state !== STATES.MEETING) a.state = STATES.MOVING;
+          } else if (a.state === STATES.MOVING) {
+            a.state = a.task ? STATES.WORKING : STATES.IDLE;
+          }
+
+          // Animation frame
+          a.frame += 0.15;
+
+          // Energy drain/recovery
+          if (a.state === STATES.WORKING) {
+            a.energy = Math.max(0, a.energy - 0.05);
+            if (a.energy < 20 && Math.random() < 0.001) {
+              a.state = STATES.RESTING;
+              a.targetX = a.x + (Math.random()-0.5)*100;
+              a.targetY = a.y + (Math.random()-0.5)*100;
+            }
+          } else if (a.state === STATES.RESTING) {
+            a.energy = Math.min(100, a.energy + 0.3);
+            if (a.energy > 80) { a.state = STATES.IDLE; a.targetX = a.x; a.targetY = a.y; }
+          } else {
+            a.energy = Math.min(100, a.energy + 0.1);
+          }
+
+          // Idle animation variation
+          if (a.state === STATES.IDLE && Math.random() < 0.0005) {
+            a.targetX = a.x + (Math.random()-0.5)*30;
+            a.targetY = a.y + (Math.random()-0.5)*30;
+          }
+
+          // Chat bubbles appear randomly when working
+          if (a.state === STATES.WORKING && Math.random() < 0.0008) {
+            this.spawnChatBubble(a);
+          }
+        });
+      }
+
+      spawnChatBubble(agent) {
+        const messages = [
+          'Processing...', 'Compiling...', 'Testing...', 'Refactoring...',
+          'Debugging...', 'Optimizing...', 'Reviewing...', 'Deploying...',
+          'Analyzing...', 'Designing...', 'Researching...', 'Documenting...'
+        ];
+        agent.chatBubble = { text: messages[Math.floor(Math.random()*messages.length)], life: 2, color: agent.color };
+        setTimeout(() => { if (agent.chatBubble) agent.chatBubble = null; }, 2000);
+      }
+
+      updateParticles() {
+        // Spawn particles for working agents
+        this.agents.forEach(a => {
+          if (a.state === STATES.WORKING && Math.random() < 0.1) {
+            this.particles.push({
+              x: a.x + (Math.random()-0.5)*30,
+              y: a.y - 20,
+              vx: (Math.random()-0.5)*0.5,
+              vy: -0.5 - Math.random()*0.5,
+              life: 1,
+              color: a.color,
+              size: 2 + Math.random()*3
+            });
+          }
+        });
+        this.particles = this.particles.filter(p => {
+          p.x += p.vx; p.y += p.vy; p.life -= 0.015; p.size *= 0.98;
+          return p.life > 0;
+        });
+      }
+
+      render() {
+        const ctx = this.ctx;
+        const w = this.canvas.width;
+        const h = this.canvas.height;
+
+        // Clear
+        ctx.fillStyle = '#050508';
+        ctx.fillRect(0, 0, w, h);
+
+        // Grid
+        ctx.strokeStyle = '#1a1a2e';
+        ctx.lineWidth = 0.5;
+        const gridSize = 50;
+        for (let x = 0; x < w; x += gridSize) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += gridSize) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Office zones
+        this.drawZones(ctx);
+
+        // Desks
+        this.drawDesks(ctx);
+
+        // Meeting table
+        if (this.meetingActive) this.drawMeetingTable(ctx);
+
+        // Particles
+        this.drawParticles(ctx);
+
+        // Agents
+        this.agents.forEach(a => this.drawAgent(ctx, a));
+
+        // Chat bubbles
+        this.agents.forEach(a => { if (a.chatBubble) this.drawChatBubble(ctx, a); });
+
+        // Workflow progress bar
+        if (this.currentTask) this.drawProgressBar(ctx);
+      }
+
+      drawZones(ctx) {
+        const zones = [
+          { x: 50, y: 80, w: 500, h: 200, name: 'Architecture Wing', color: '#ffaa00' },
+          { x: 580, y: 80, w: 500, h: 200, name: 'Engineering Wing', color: '#00aaff' },
+          { x: 50, y: 320, w: 500, h: 200, name: 'Automation & Docs', color: '#ff8800' },
+          { x: 580, y: 320, w: 500, h: 200, name: 'Quality & Security', color: '#ff3366' },
+        ];
+        zones.forEach(z => {
+          ctx.fillStyle = z.color + '08';
+          ctx.fillRect(z.x, z.y, z.w, z.h);
+          ctx.strokeStyle = z.color + '33';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(z.x, z.y, z.w, z.h);
+          ctx.fillStyle = z.color + 'aa';
+          ctx.font = '11px JetBrains Mono';
+          ctx.fillText(z.name, z.x + 10, z.y + 20);
+        });
+      }
+
+      drawDesks(ctx) {
+        this.agents.forEach(a => {
+          const deskTypes = {
+            'corner-office': { w: 120, h: 80, color: '#ffaa00' },
+            'dev-station': { w: 100, h: 70, color: '#00aaff' },
+            'research-desk': { w: 100, h: 70, color: '#aa00ff' },
+            'qa-lab': { w: 100, h: 70, color: '#00ff88' },
+            'sec-room': { w: 100, h: 70, color: '#ff3366' },
+            'auto-station': { w: 100, h: 70, color: '#ff8800' },
+            'doc-desk': { w: 100, h: 70, color: '#88ff00' },
+            'infra-room': { w: 100, h: 70, color: '#00ffcc' },
+            'int-desk': { w: 100, h: 70, color: '#ff00aa' },
+          };
+          const d = deskTypes[a.desk] || deskTypes['dev-station'];
+          const dx = a.x - d.w/2;
+          const dy = a.y + 40;
+
+          // Desk surface
+          ctx.fillStyle = '#1a1a2e';
+          ctx.fillRect(dx, dy, d.w, d.h);
+          ctx.strokeStyle = d.color + '55';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(dx, dy, d.w, d.h);
+
+          // Monitor
+          ctx.fillStyle = '#0d0d16';
+          ctx.fillRect(dx + 15, dy + 5, d.w - 30, 25);
+          ctx.strokeStyle = d.color + '33';
+          ctx.strokeRect(dx + 15, dy + 5, d.w - 30, 25);
+
+          // Screen glow when working
+          if (a.state === STATES.WORKING) {
+            ctx.fillStyle = d.color + '22';
+            ctx.fillRect(dx + 16, dy + 6, d.w - 32, 23);
+          }
+
+          // Keyboard area
+          ctx.fillStyle = '#12121e';
+          ctx.fillRect(dx + 10, dy + d.h - 20, d.w - 20, 15);
+        });
+      }
+
+      drawMeetingTable(ctx) {
+        const cx = this.meetingCenter.x;
+        const cy = this.meetingCenter.y;
+        const r = 80;
+
+        // Table
+        ctx.fillStyle = '#1a1a2e';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r, 50, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#00ff88';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Center glow
+        const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        gradient.addColorStop(0, '#00ff8833');
+        gradient.addColorStop(1, '#00ff8800');
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r, 50, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      drawParticles(ctx) {
+        this.particles.forEach(p => {
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      drawAgent(ctx, a) {
+        const x = a.x;
+        const y = a.y;
+        const frame = a.frame;
+        const state = a.state;
+        const color = a.color;
+        const bob = Math.sin(frame * 2) * 2;
+        const walkCycle = Math.sin(frame * 4) * 4;
+
+        ctx.save();
+        ctx.translate(x, y + bob);
+
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.beginPath();
+        ctx.ellipse(0, 35, 18, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Body parts based on state
+        const isWalking = state === STATES.MOVING;
+        const isWorking = state === STATES.WORKING;
+        const isMeeting = state === STATES.MEETING;
+        const isResting = state === STATES.RESTING;
+
+        // Legs
+        ctx.strokeStyle = '#1a1a2e';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        if (isWalking) {
+          ctx.beginPath(); ctx.moveTo(-8, 10); ctx.lineTo(-10 + walkCycle, 30); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(8, 10); ctx.lineTo(10 - walkCycle, 30); ctx.stroke();
+        } else if (isResting) {
+          ctx.beginPath(); ctx.moveTo(-8, 10); ctx.lineTo(-12, 35); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(8, 10); ctx.lineTo(15, 32); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.moveTo(-8, 10); ctx.lineTo(-8, 30); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(8, 10); ctx.lineTo(8, 30); ctx.stroke();
+        }
+
+        // Torso
+        ctx.fillStyle = '#1a1a2e';
+        ctx.beginPath();
+        ctx.roundedRect(-16, -10, 32, 25, 8);
+        ctx.fill();
+        // Accent line
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-14, -5); ctx.lineTo(-14, 10); ctx.stroke();
+
+        // Arms
+        ctx.strokeStyle = '#1a1a2e';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        if (isWorking) {
+          const type = Math.sin(frame * 3);
+          ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-30 + type*5, 10 + type*5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(30 - type*5, 10 - type*5); ctx.stroke();
+        } else if (isMeeting) {
+          ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-25, -5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(25, -5); ctx.stroke();
+        } else if (isResting) {
+          ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-20, 20); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(20, 20); ctx.stroke();
+        } else {
+          const sway = Math.sin(frame * 2) * 3;
+          ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-25 + sway, 15); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(25 - sway, 15); ctx.stroke();
+        }
+
+        // Head
+        const headBob = isWalking ? Math.sin(frame * 4) * 1.5 : 0;
+        ctx.fillStyle = '#e8d4b9'; // Skin tone
+        ctx.beginPath();
+        ctx.arc(0, -25 + headBob, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair (role-specific)
+        ctx.fillStyle = color + 'cc';
+        ctx.beginPath();
+        if (a.id === 'chief-architect') {
+          ctx.arc(0, -36 + headBob, 17, Math.PI, 0); ctx.lineTo(17, -25); ctx.lineTo(-17, -25);
+        } else if (a.id === 'lead-developer') {
+          ctx.arc(0, -38 + headBob, 18, Math.PI, 0);
+        } else if (a.id === 'security-agent') {
+          ctx.moveTo(-15, -25 + headBob); ctx.lineTo(0, -40 + headBob); ctx.lineTo(15, -25 + headBob);
+        } else {
+          ctx.arc(0, -37 + headBob, 17, Math.PI, 0);
+        }
+        ctx.fill();
+
+        // Eyes
+        ctx.fillStyle = '#1a1a2e';
+        const eyeOffset = isWorking ? -1 : (isResting ? 0 : Math.sin(frame * 0.5) * 0.5);
+        // Blink
+        const blink = Math.sin(frame * 0.3) > 0.95 ? 0 : 1;
+        if (blink) {
+          ctx.beginPath(); ctx.arc(-5, -28 + headBob + eyeOffset, 2.5 * blink, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(5, -28 + headBob + eyeOffset, 2.5 * blink, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Status indicator
+        const statusColors = {
+          [STATES.IDLE]: '#5a5a7a',
+          [STATES.WORKING]: '#00ff88',
+          [STATES.MEETING]: '#00aaff',
+          [STATES.RESTING]: '#ffaa00',
+          [STATES.MOVING]: '#00ff88',
+          [STATES.CHATTING]: '#aa00ff'
+        };
+        ctx.fillStyle = statusColors[state];
+        ctx.beginPath();
+        ctx.arc(18, -30 + headBob, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#050508'; ctx.lineWidth = 2; ctx.stroke();
+
+        // Energy bar above head
+        const barW = 40;
+        ctx.fillStyle = '#0d0d16';
+        ctx.fillRect(-barW/2, -50 + headBob, barW, 4);
+        ctx.fillStyle = a.energy > 50 ? '#00ff88' : (a.energy > 20 ? '#ffaa00' : '#ff3366');
+        ctx.fillRect(-barW/2, -50 + headBob, barW * (a.energy/100), 4);
+
+        // Name label
+        ctx.fillStyle = '#e8e8f0';
+        ctx.font = '10px Space Grotesk';
+        ctx.textAlign = 'center';
+        ctx.fillText(a.name.split(' ')[0], 0, -58 + headBob);
+
+        // Task label
+        if (a.task) {
+          ctx.fillStyle = color + 'aa';
+          ctx.font = '9px JetBrains Mono';
+          ctx.fillText(a.task, 0, 40);
+        }
+
+        ctx.restore();
+      }
+
+      drawChatBubble(ctx, a) {
+        if (!a.chatBubble) return;
+        const b = a.chatBubble;
+        const x = a.x;
+        const y = a.y - 60 + Math.sin(this.time * 3) * 3;
+
+        ctx.save();
+        ctx.font = '10px JetBrains Mono';
+        const padding = 8;
+        const textW = ctx.measureText(b.text).width;
+        const w = textW + padding * 2;
+        const h = 22;
+
+        // Bubble
+        ctx.fillStyle = b.color + 'ee';
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundedRect(x - w/2, y - h, w, h, 8);
+        ctx.fill(); ctx.stroke();
+
+        // Tail
+        ctx.beginPath();
+        ctx.moveTo(x - 8, y); ctx.lineTo(x, y + 8); ctx.lineTo(x + 8, y); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Text
+        ctx.fillStyle = '#050508';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.text, x, y - 6);
+
+        ctx.restore();
+      }
+
+      drawProgressBar(ctx) {
+        if (!this.currentTask) return;
+        const w = 400, h = 8;
+        const x = this.canvas.width/2 - w/2;
+        const y = 80;
+
+        ctx.fillStyle = '#0d0d16';
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = '#00ff88';
+        ctx.fillRect(x, y, w * (this.currentTask.progress/100), h);
+        ctx.strokeStyle = '#00ff88';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, w, h);
+
+        ctx.fillStyle = '#e8e8f0';
+        ctx.font = '12px Space Grotesk';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${this.currentTask.name} — ${Math.round(this.currentTask.progress)}%`, this.canvas.width/2, y - 8);
+      }
+    }
+
+    // ==================== UI HELPERS ====================
+    function showNotification(text) {
+      const el = document.getElementById('notification');
+      document.getElementById('notifText').textContent = text;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    function togglePanel(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // ==================== INIT ====================
+    let renderer;
+    function init() {
+      renderer = new WorkplaceRenderer();
+      // Welcome messages
+      setTimeout(() => renderer.addChat('system', '👋 Welcome to IMDE Live Workplace!'), 500);
+      setTimeout(() => renderer.addChat('system', '📋 9 agents ready. Click "Start Workflow" to begin.'), 1500);
+      setTimeout(() => renderer.addChat('chief-architect', 'Architecture team standing by.'), 2500);
+      setTimeout(() => renderer.addChat('lead-developer', 'Dev environment warmed up.'), 3000);
+      setTimeout(() => renderer.addChat('research-agent', 'Research indexes loaded.'), 3500);
+    }
+
+    // Global functions for buttons
+    window.startWorkflow = () => renderer?.startWorkflow();
+    window.pauseWorkflow = () => renderer?.pauseWorkflow();
+    window.resetWorkflow = () => renderer?.resetWorkflow();
+    window.triggerMeeting = () => renderer?.triggerMeeting();
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
