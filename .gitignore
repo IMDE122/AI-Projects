@@ -231,3 +231,6 @@ tmp/
 downloads/
 uploads/
 view-screenshots.html
+
+# Nested git repositories (prevent submodule detection)
+*/.git/
