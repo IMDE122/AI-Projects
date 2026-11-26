@@ -58,7 +58,8 @@
       "Bash(bash render_full_animated.sh)",
       "Bash(ffmpeg *)",
       "Bash(kill -9 27764)",
-      "Bash(git restore *)"
+      "Bash(git restore *)",
+      "Bash(git rm *)"
     ]
   }
 }
