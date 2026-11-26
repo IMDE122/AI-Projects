@@ -1,0 +1,1218 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R] /Count 11 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2338 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(OPENMONTAGE PROJECT REPORT) Tj
+T*
+(Generated from project documentation) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(PROJECT_MEMORY.md) Tj
+T*
+(=================) Tj
+T*
+() Tj
+T*
+(# OpenMontage - Project Memory) Tj
+T*
+() Tj
+T*
+(## Project Overview) Tj
+T*
+(OpenMontage is an **open-source, AI-orchestrated video production platform** that) Tj
+T*
+(turns an AI coding assistant into a full video production studio. The agent reads) Tj
+T*
+(pipeline manifests \(YAML\), follows stage director skills \(Markdown\), calls Python) Tj
+T*
+(tools, and checkpoints state — no runtime Python orchestrator exists.) Tj
+T*
+() Tj
+T*
+(## Architecture Summary) Tj
+T*
+() Tj
+T*
+(### Core Philosophy) Tj
+T*
+(- **Agent-First**: The LLM agent IS the orchestrator — reads YAML manifests, follows) Tj
+T*
+(Markdown skills, calls Python tools) Tj
+T*
+(- **Python = Tools + Persistence only** — No orchestration logic, creative decisions,) Tj
+T*
+(review logic in Python) Tj
+T*
+(- **Three-Layer Knowledge Architecture**:) Tj
+T*
+(  - Layer 1: `tools/tool_registry.py` — What tools exist \(runtime capabilities,) Tj
+T*
+(status, cost\)) Tj
+T*
+(  - Layer 2: `skills/` — How OpenMontage uses them \(project conventions\)) Tj
+T*
+(  - Layer 3: `.agents/skills/` — How the technology works \(generic API rules\)) Tj
+T*
+() Tj
+T*
+(### Key Components) Tj
+T*
+(1. **Tool Registry** \(`tools/tool_registry.py`\) — Auto-discovers 181+ tool modules,) Tj
+T*
+(reports capabilities) Tj
+T*
+(2. **Pipeline Definitions** \(`pipeline_defs/`\) — 12 YAML manifests defining stage) Tj
+T*
+(workflows) Tj
+T*
+(3. **Stage Director Skills** \(`skills/pipelines/`\) — 110+ Markdown files teaching HOW) Tj
+T*
+(to execute each stage) Tj
+T*
+(4. **Meta Skills** \(`skills/meta/`\) — Reviewer, checkpoint protocol, onboarding,) Tj
+T*
+(taste-direction, bespoke-composition) Tj
+T*
+(5. **Artifacts** \(20 JSON schemas\) — Canonical outputs per stage validated against) Tj
+T*
+(schemas) Tj
+T*
+(6. **Style Playbooks** \(`styles/*.yaml`\) — Visual language, typography, motion, audio) Tj
+T*
+(profiles) Tj
+T*
+(7. **Composition Runtimes** — Remotion \(React\), HyperFrames \(HTML/CSS/GSAP\), FFmpeg) Tj
+T*
+(\(fallback\)) Tj
+T*
+(8. **Backlot Board** — Local living storyboard server watching `projects/` directory) Tj
+T*
+() Tj
+T*
+(## Pipeline System) Tj
+T*
+() Tj
+T*
+(### Available Pipelines \(12\)) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2704 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(| Pipeline | Category | Stability | Key Feature |) Tj
+T*
+(|----------|----------|-----------|-------------|) Tj
+T*
+(| animated-explainer | generated | production | Research-first, narration, visuals,) Tj
+T*
+(music |) Tj
+T*
+(| animation | animation | production | Motion graphics, kinetic typography |) Tj
+T*
+(| avatar-spokesperson | talking_head | production | Avatar-driven presenter videos |) Tj
+T*
+(| character-animation | animation | beta | Local rigged cartoon characters, SVG rigs,) Tj
+T*
+(HyperFrames |) Tj
+T*
+(| cinematic | cinematic | production | Trailer, teaser, mood-driven edits |) Tj
+T*
+(| clip-factory | custom | beta | Batch short-form clips from long source |) Tj
+T*
+(| documentary-montage | documentary | beta | Retrieval-first from free stock/open) Tj
+T*
+(archives |) Tj
+T*
+(| hybrid | hybrid | production | Source footage + AI-generated support |) Tj
+T*
+(| localization-dub | custom | beta | Subtitle, dub, translate existing video |) Tj
+T*
+(| podcast-repurpose | hybrid | beta | Podcast highlights to video |) Tj
+T*
+(| screen-demo | screen_recording | production | Software screen recordings,) Tj
+T*
+(TerminalScene |) Tj
+T*
+(| talking-head | talking_head | beta | Footage-led speaker videos |) Tj
+T*
+() Tj
+T*
+(### Standard 8-Stage Flow) Tj
+T*
+(```) Tj
+T*
+(research ? proposal ? script ? scene_plan ? assets ? edit ? compose ? publish) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Each stage: reads director skill ? calls tools ? produces canonical artifact ? self-) Tj
+T*
+(reviews ? checkpoints ? human approval gate) Tj
+T*
+() Tj
+T*
+(### Checkpoint System) Tj
+T*
+(- JSON files in `projects/<project_id>/checkpoint_<stage>.json`) Tj
+T*
+(- Status: `pending` | `in_progress` | `awaiting_human` | `completed` | `failed`) Tj
+T*
+(- Gate enforcement: `human_approval_default` from manifest is binding) Tj
+T*
+(- History preserved in `projects/<project_id>/history/`) Tj
+T*
+() Tj
+T*
+(### Canonical Artifacts \(20 schemas\)) Tj
+T*
+(`research_brief`, `proposal_packet`, `brief`, `script`, `scene_plan`,) Tj
+T*
+(`asset_manifest`, `edit_decisions`, `render_report`, `publish_log`, `review`,) Tj
+T*
+(`cost_log`, `decision_log`, `final_review`, `source_media_review`,) Tj
+T*
+(`video_analysis_brief`, `character_design`, `rig_plan`, `pose_library`,) Tj
+T*
+(`action_timeline`, `character_qa_report`) Tj
+T*
+() Tj
+T*
+(## Tool System) Tj
+T*
+() Tj
+T*
+(### 181+ Tools in 9 Categories) Tj
+T*
+(- **analysis** \(15\): Transcription, scene detection, frame sampling, video) Tj
+T*
+(understanding) Tj
+T*
+(- **audio** \(32\): 18 TTS providers + tts_selector, 6 music, audio_mixer,) Tj
+T*
+(audio_enhance) Tj
+T*
+(- **avatar** \(5\): HeyGen/Kling avatars, lip sync, talking_head \(SadTalker\)) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2601 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(- **capture** \(3\): Screen recording, Cap, selector) Tj
+T*
+(- **character** \(1\): character_animation \(specs, SVG rigs, poses, timelines, QA\)) Tj
+T*
+(- **enhancement** \(6\): upscale, bg_remove, face_enhance, face_restore, eye_enhance,) Tj
+T*
+(color_grade) Tj
+T*
+(- **graphics** \(38\): 29 image gen + image_selector, 3D \(Three.js, Blender,) Tj
+T*
+(Atlas/fal\), diagrams) Tj
+T*
+(- **video** \(50+\): 33 video gen + video_selector, video_compose, hyperframes_compose,) Tj
+T*
+(video_stitch, clip retrieval, 17 stock sources) Tj
+T*
+(- **subtitle** \(1\): subtitle_gen) Tj
+T*
+() Tj
+T*
+(### Selector Pattern \(3 selectors\)) Tj
+T*
+(- `tts_selector` ? all `capability="tts"` tools) Tj
+T*
+(- `image_selector` ? all `capability="image_generation"` tools) Tj
+T*
+(- `video_selector` ? all `capability="video_generation"` tools) Tj
+T*
+() Tj
+T*
+(### Tool Contract \(BaseTool\)) Tj
+T*
+(Every tool declares: `name`, `version`, `tier`, `capability`, `provider`, `runtime`) Tj
+T*
+(\(LOCAL/LOCAL_GPU/API/HYBRID\), `stability`, `dependencies`, `input_schema`,) Tj
+T*
+(`output_schema`, `fallback_tools`, `agent_skills`, `resource_profile`, `retry_policy`) Tj
+T*
+() Tj
+T*
+(## Composition Runtimes) Tj
+T*
+() Tj
+T*
+(### Three Engines \(locked at proposal in `edit_decisions.render_runtime`\)) Tj
+T*
+(| Engine | Type | Best For |) Tj
+T*
+(|--------|------|----------|) Tj
+T*
+(| Remotion | Node.js/React | Explainer, data-driven, React scene stack, TalkingHead) Tj
+T*
+(avatar |) Tj
+T*
+(| HyperFrames | Node.js?22/HTML/CSS/GSAP | Kinetic typography, product promos, launch) Tj
+T*
+(reels, SVG character rigs |) Tj
+T*
+(| FFmpeg | Local binary | Pure concat/trim, subtitle burn-in |) Tj
+T*
+() Tj
+T*
+(**HARD RULE**: When both Remotion and HyperFrames available, agent MUST present both) Tj
+T*
+(options before locking runtime.) Tj
+T*
+() Tj
+T*
+(## Budget Governance) Tj
+T*
+(- **Modes**: `observe` | `warn` | `cap` \(default: warn\)) Tj
+T*
+(- **Total budget**: $10 default) Tj
+T*
+(- **Reserve holdback**: 10%) Tj
+T*
+(- **Single-action approval**: $0.50 threshold) Tj
+T*
+(- **New paid tool approval**: Required on first use) Tj
+T*
+(- Lifecycle: `estimate\(\)` ? `reserve\(\)` ? `reconcile\(\)`) Tj
+T*
+() Tj
+T*
+(## Quality Gates) Tj
+T*
+(1. **Human approval gates** enforced by checkpoint writer \(not suggested\)) Tj
+T*
+(2. **Pre-compose validation** — blocks render if delivery promise violated, slideshow) Tj
+T*
+(risk critical, renderer missing) Tj
+T*
+(3. **Post-render self-review** — ffprobe, frame extraction \(4 positions\), audio) Tj
+T*
+(analysis, promise verification, subtitle check) Tj
+T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2578 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(4. **Slideshow risk scoring** — 6 dimensions prevent "animated PowerPoint") Tj
+T*
+(5. **Source media inspection** — probes every user file before planning) Tj
+T*
+() Tj
+T*
+(## Provider Ecosystem \(60+ integrations\)) Tj
+T*
+(- **Video Generation**: 20+ providers \(Kling, Seedance, Veo, Runway, WAN, Hunyuan,) Tj
+T*
+(CogVideo, LTX, Pexels, Pixabay, Archive.org\)) Tj
+T*
+(- **Image Generation**: 15+ providers \(FLUX, Imagen, Grok, GPT Image, Seedream,) Tj
+T*
+(Recraft, Atlas, local diffusion\)) Tj
+T*
+(- **TTS**: 10+ providers \(ElevenLabs, Google 700+ voices, Kling, OpenAI, Piper local,) Tj
+T*
+(Azure\)) Tj
+T*
+(- **Music**: Suno, ElevenLabs Music, local library) Tj
+T*
+() Tj
+T*
+(## Security Architecture) Tj
+T*
+(- **No shell=True** anywhere — all subprocess calls use `shutil.which\(\)` for Windows) Tj
+T*
+(.cmd resolution) Tj
+T*
+(- **Network guard in tests** — `test_network_guard.py` blocks outbound connections in) Tj
+T*
+(test suite) Tj
+T*
+(- **API keys only in .env** \(gitignored\), never committed) Tj
+T*
+(- **Cost tracker** prevents surprise bills with approval thresholds) Tj
+T*
+(- **Asset cache** content-addressed with file fingerprinting) Tj
+T*
+(- **No runtime LLM API calls** — the coding assistant IS the LLM) Tj
+T*
+() Tj
+T*
+(## Compatibility Assessment: Android Termux + Ubuntu proot) Tj
+T*
+() Tj
+T*
+(### Requirements Check) Tj
+T*
+(| Dependency | Status | Notes |) Tj
+T*
+(|------------|--------|-------|) Tj
+T*
+(| Python 3.10+ | ? Available | Termux provides python 3.11+ |) Tj
+T*
+(| FFmpeg | ? Need install | `pkg install ffmpeg` in Termux |) Tj
+T*
+(| Node.js 22+ | ? Need install | Termux has nodejs-lts \(v22\), but npx may have issues) Tj
+T*
+(|) Tj
+T*
+(| Git | ? Available | Standard in Termux |) Tj
+T*
+(| pip/venv | ? Available | Works in proot |) Tj
+T*
+() Tj
+T*
+(### Challenges) Tj
+T*
+(1. **Node.js/npm**: Termux's node may be older; npx resolution needs work) Tj
+T*
+(2. **GPU/acceleration**: No CUDA in proot; local video generation \(WAN, Hunyuan\)) Tj
+T*
+(won't work) Tj
+T*
+(3. **Remotion/HyperFrames**: Need Node.js 22+ and npm; may have filesystem issues in) Tj
+T*
+(proot) Tj
+T*
+(4. **Memory**: Large models need RAM; phone constraints apply) Tj
+T*
+(5. **FFmpeg**: Works in Termux but limited codecs) Tj
+T*
+(6. **Python packages**: Some \(torch, diffusers\) need compilation — may fail on ARM64) Tj
+T*
+() Tj
+T*
+(### What Works Without Cloud APIs) Tj
+T*
+(- **Piper TTS** \(offline, CPU\)) Tj
+T*
+(- **Archive.org/NASA/Wikimedia** stock footage \(free, no keys\)) Tj
+T*
+(- **FFmpeg composition** \(always available\)) Tj
+T*
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2202 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(- **Remotion** if Node.js works \(React-based animation of stills\)) Tj
+T*
+(- **Character animation** \(SVG/GSAP, local\)) Tj
+T*
+() Tj
+T*
+(### Recommended Setup for Termux) Tj
+T*
+(```bash) Tj
+T*
+(pkg install python ffmpeg nodejs-lts git) Tj
+T*
+(pip install -r requirements.txt) Tj
+T*
+(cd remotion-composer && npm install) Tj
+T*
+(cp .env.example .env) Tj
+T*
+(# Add any API keys for cloud providers) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(## Verified Facts vs Assumptions) Tj
+T*
+() Tj
+T*
+(### Verified Facts \(from code inspection\)) Tj
+T*
+(- 181 tool modules discovered via registry) Tj
+T*
+(- 12 pipeline manifests in `pipeline_defs/`) Tj
+T*
+(- 20 JSON artifact schemas in `schemas/artifacts/`) Tj
+T*
+(- 5 style playbooks in `styles/`) Tj
+T*
+(- 3 composition runtimes \(Remotion, HyperFrames, FFmpeg\)) Tj
+T*
+(- No shell=True anywhere in codebase) Tj
+T*
+(- Network guard test prevents paid API calls in test suite) Tj
+T*
+(- All tools inherit from BaseTool with ToolContract) Tj
+T*
+(- Checkpoint system enforces human approval gates) Tj
+T*
+(- Budget tracker with estimate/reserve/reconcile lifecycle) Tj
+T*
+() Tj
+T*
+(### Assumptions \(need verification\)) Tj
+T*
+(- HyperFrames works on ARM64 Node.js \(vendored npm package\)) Tj
+T*
+(- Remotion studio renders correctly in proot environment) Tj
+T*
+(- Local video generation tools compile on ARM64 \(torch, diffusers\)) Tj
+T*
+(- Full test suite passes in Termux environment) Tj
+T*
+(- Backlot server starts and serves in proot) Tj
+T*
+(- Blender binary available for ARM64 Linux) Tj
+T*
+() Tj
+T*
+(## Recommended Next Steps) Tj
+T*
+(1. **Run preflight capability check** to see actual available tools) Tj
+T*
+(2. **Test FFmpeg, Piper TTS, and basic composition** in target environment) Tj
+T*
+(3. **Attempt Remotion/HyperFrames setup** to verify Node.js compatibility) Tj
+T*
+(4. **Run contract tests** to validate tool contracts) Tj
+T*
+(5. **Document any ARM64-specific issues** for future compatibility work) Tj
+T*
+() Tj
+T*
+(TASKS.md) Tj
+T*
+(========) Tj
+T*
+() Tj
+T*
+(# OpenMontage - Task Tracking) Tj
+T*
+() Tj
+T*
+(## Completed Analysis Tasks) Tj
+T*
+(- [x] Read all core documentation \(README.md, AGENT_GUIDE.md, PROJECT_CONTEXT.md,) Tj
+T*
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 2491 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(CLAUDE.md\)) Tj
+T*
+(- [x] Inspect repository structure and architecture) Tj
+T*
+(- [x] Analyze pipeline definitions \(12 pipelines\)) Tj
+T*
+(- [x] Review tool registry and BaseTool contract) Tj
+T*
+(- [x] Examine all 9 tool categories \(181+ tools\)) Tj
+T*
+(- [x] Study checkpoint system and artifact schemas \(20 artifacts\)) Tj
+T*
+(- [x] Analyze composition runtimes \(Remotion, HyperFrames, FFmpeg\)) Tj
+T*
+(- [x] Review budget governance and cost tracking) Tj
+T*
+(- [x] Examine quality gates and reviewer protocol) Tj
+T*
+(- [x] Check security patterns \(no shell=True, network guard\)) Tj
+T*
+(- [x] Assess Android Termux + Ubuntu proot compatibility) Tj
+T*
+(- [x] Document verified facts vs assumptions) Tj
+T*
+() Tj
+T*
+(## Immediate Next Steps \(Environment Setup\)) Tj
+T*
+() Tj
+T*
+(### For Standard Linux/macOS) Tj
+T*
+(- [ ] Install FFmpeg: `brew install ffmpeg` / `sudo apt install ffmpeg`) Tj
+T*
+(- [ ] Install Node.js 22.23.4+: Use `.node-version` or nvm) Tj
+T*
+(- [ ] Run `make setup` to install all dependencies) Tj
+T*
+(- [ ] Add API keys to `.env` \(optional — many free paths exist\)) Tj
+T*
+() Tj
+T*
+(### For Android Termux + Ubuntu proot) Tj
+T*
+(- [ ] `pkg install python ffmpeg nodejs-lts git`) Tj
+T*
+(- [ ] `pip install -r requirements.txt`) Tj
+T*
+(- [ ] `cd remotion-composer && npm install`) Tj
+T*
+(- [ ] `cp .env.example .env`) Tj
+T*
+(- [ ] Test basic pipeline with zero API keys \(documentary-montage, animated-explainer) Tj
+T*
+(with Piper TTS\)) Tj
+T*
+() Tj
+T*
+(## Validation Tasks) Tj
+T*
+(- [ ] Run `make preflight` to see actual capability envelope) Tj
+T*
+(- [ ] Run `make test-contracts` to validate tool contracts) Tj
+T*
+(- [ ] Run `make demo` to render zero-key demo videos) Tj
+T*
+(- [ ] Test `video_compose.get_info\(\)` for render engine availability) Tj
+T*
+(- [ ] Verify Backlot board starts: `python -m backlot open`) Tj
+T*
+(- [ ] Test checkpoint system with a sample project) Tj
+T*
+() Tj
+T*
+(## Compatibility Testing \(Termux/proot\)) Tj
+T*
+(- [ ] Verify FFmpeg works in Termux) Tj
+T*
+(- [ ] Test Node.js 22+ and npx in proot) Tj
+T*
+(- [ ] Test Remotion composer build/render in proot) Tj
+T*
+(- [ ] Test HyperFrames via npx in proot) Tj
+T*
+(- [ ] Test Piper TTS installation and execution) Tj
+T*
+(- [ ] Test basic pipeline execution end-to-end) Tj
+T*
+(- [ ] Document ARM64-specific issues \(torch, diffusers compilation\)) Tj
+T*
+() Tj
+T*
+(## Pipeline Validation) Tj
+T*
+(- [ ] Test animated-explainer pipeline \(production\)) Tj
+T*
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 2599 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(- [ ] Test documentary-montage pipeline \(beta, free footage path\)) Tj
+T*
+(- [ ] Test screen-demo pipeline with synthetic TerminalScene) Tj
+T*
+(- [ ] Test character-animation pipeline \(local SVG rigs\)) Tj
+T*
+(- [ ] Test cinematic pipeline) Tj
+T*
+(- [ ] Test hybrid pipeline) Tj
+T*
+() Tj
+T*
+(## Quality Gate Verification) Tj
+T*
+(- [ ] Verify human approval gates enforce at correct stages) Tj
+T*
+(- [ ] Test pre-compose validation blocks broken plans) Tj
+T*
+(- [ ] Test post-render self-review \(ffprobe, frames, audio\)) Tj
+T*
+(- [ ] Test slideshow risk scoring) Tj
+T*
+(- [ ] Test source media inspection) Tj
+T*
+(- [ ] Verify decision_log audit trail) Tj
+T*
+() Tj
+T*
+(## Budget & Cost Tracking) Tj
+T*
+(- [ ] Verify cost estimation works for various tools) Tj
+T*
+(- [ ] Test budget modes: observe, warn, cap) Tj
+T*
+(- [ ] Test single-action approval threshold \($0.50\)) Tj
+T*
+(- [ ] Test new paid tool approval requirement) Tj
+T*
+(- [ ] Verify cost_log persistence) Tj
+T*
+() Tj
+T*
+(## Skill System Validation) Tj
+T*
+(- [ ] Verify Layer 3 skills load correctly from `.agents/skills/`) Tj
+T*
+(- [ ] Test agent_skills[] pointers resolve correctly) Tj
+T*
+(- [ ] Verify meta skills \(reviewer, checkpoint-protocol, onboarding\)) Tj
+T*
+(- [ ] Test taste-direction and bespoke-composition skills) Tj
+T*
+() Tj
+T*
+(## Documentation Updates Needed) Tj
+T*
+(- [ ] Update PROJECT_MEMORY.md with any new findings) Tj
+T*
+(- [ ] Document Termux/proot specific setup if successful) Tj
+T*
+(- [ ] Note any ARM64 compilation issues) Tj
+T*
+(- [ ] Record working vs non-working tool combinations) Tj
+T*
+() Tj
+T*
+(## Known Issues to Investigate) Tj
+T*
+(1. **Node.js version**: Termux may have older Node; need to verify 22.23.4+) Tj
+T*
+(2. **npm/npx**: May have filesystem permission issues in proot) Tj
+T*
+(3. **torch/diffusers**: ARM64 compilation may fail for local video generation) Tj
+T*
+(4. **Blender**: ARM64 Linux binary availability for blender_world tool) Tj
+T*
+(5. **HyperFrames**: npm package resolution in proot environment) Tj
+T*
+(6. **Remotion**: Chrome/Chromium dependency for rendering in headless) Tj
+T*
+() Tj
+T*
+(## Security Review Items) Tj
+T*
+(- [ ] Confirm no shell=True usage anywhere \(verified: none found\)) Tj
+T*
+(- [ ] Confirm all API keys only in .env \(gitignored\)) Tj
+T*
+(- [ ] Verify network guard test blocks outbound in test suite) Tj
+T*
+(- [ ] Check for any eval/exec/os.system usage \(none found\)) Tj
+T*
+(- [ ] Verify subprocess calls use shutil.which for Windows compatibility) Tj
+T*
+(- [ ] Confirm no credentials in codebase or git history) Tj
+T*
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 2414 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+() Tj
+T*
+(## Architecture Deep-Dive Items) Tj
+T*
+(- [ ] Study executive-producer orchestration skills) Tj
+T*
+(- [ ] Analyze video_selector scoring algorithm \(7 dimensions\)) Tj
+T*
+(- [ ] Review delivery_promise validation logic) Tj
+T*
+(- [ ] Examine slideshow_risk scoring dimensions) Tj
+T*
+(- [ ] Study variation_checker for scene diversity) Tj
+T*
+(- [ ] Analyze cost_tracker reserve/reconcile logic) Tj
+T*
+() Tj
+T*
+(CHANGELOG.md) Tj
+T*
+(============) Tj
+T*
+() Tj
+T*
+(# OpenMontage - Changelog) Tj
+T*
+() Tj
+T*
+(All notable changes to this project will be documented in this file.) Tj
+T*
+() Tj
+T*
+(The format is based on [Keep a Changelog]\(https://keepachangelog.com/en/1.0.0/\),) Tj
+T*
+(and this project adheres to [Semantic) Tj
+T*
+(Versioning]\(https://semver.org/spec/v2.0.0.html\).) Tj
+T*
+() Tj
+T*
+(## [Unreleased] - 2026-11-21) Tj
+T*
+() Tj
+T*
+(### Analysis Complete - Initial Repository Study) Tj
+T*
+() Tj
+T*
+(#### Architecture Understanding) Tj
+T*
+(- **Agent-First Orchestration**: Confirmed no Python runtime orchestrator exists. The) Tj
+T*
+(LLM agent reads YAML pipeline manifests and Markdown stage director skills, calls) Tj
+T*
+(Python tools, and checkpoints state.) Tj
+T*
+(- **Three-Layer Knowledge Architecture**: Verified Layer 1 \(tools/registry\), Layer 2) Tj
+T*
+(\(skills/\), Layer 3 \(.agents/skills/\) with tool `agent_skills[]` pointers bridging) Tj
+T*
+(layers.) Tj
+T*
+(- **Pipeline System**: 12 pipelines in `pipeline_defs/`, each with 7-8 stages) Tj
+T*
+(following `research ? proposal ? script ? scene_plan ? assets ? edit ? compose ?) Tj
+T*
+(publish` flow.) Tj
+T*
+() Tj
+T*
+(#### Tool System Inventory) Tj
+T*
+(- **181+ tool modules** across 9 categories auto-discovered by `ToolRegistry`) Tj
+T*
+(- **3 Selector tools**: `tts_selector`, `image_selector`, `video_selector` — route to) Tj
+T*
+(providers based on availability/scoring) Tj
+T*
+(- **Tool Contract**: Every tool inherits `BaseTool` with standardized fields \(tier,) Tj
+T*
+(capability, provider, runtime, dependencies, schemas, fallback_tools, agent_skills\)) Tj
+T*
+(- **Resource profiles**: CPU, RAM, VRAM, disk, network declared per tool) Tj
+T*
+() Tj
+T*
+(#### Pipeline Details) Tj
+T*
+(| Pipeline | Category | Stages | Stability |) Tj
+T*
+(|----------|----------|--------|-----------|) Tj
+T*
+(| animated-explainer | generated | 8 | production |) Tj
+T*
+(| animation | animation | 8 | production |) Tj
+T*
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 2661 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(| avatar-spokesperson | talking_head | 7 | production |) Tj
+T*
+(| character-animation | animation | 7+ | beta |) Tj
+T*
+(| cinematic | cinematic | 7 | production |) Tj
+T*
+(| clip-factory | custom | 7 | beta |) Tj
+T*
+(| documentary-montage | documentary | 5 | beta |) Tj
+T*
+(| hybrid | hybrid | 7 | production |) Tj
+T*
+(| localization-dub | custom | 7 | beta |) Tj
+T*
+(| podcast-repurpose | hybrid | 7 | beta |) Tj
+T*
+(| screen-demo | screen_recording | 7 | production |) Tj
+T*
+(| talking-head | talking_head | 6 | beta |) Tj
+T*
+(| framework-smoke | custom | 2 | test |) Tj
+T*
+() Tj
+T*
+(#### Canonical Artifacts \(20 JSON schemas\)) Tj
+T*
+(- Stage outputs: `research_brief`, `proposal_packet`, `brief`, `script`,) Tj
+T*
+(`scene_plan`, `asset_manifest`, `edit_decisions`, `render_report`, `publish_log`) Tj
+T*
+(- Cross-cutting: `review`, `cost_log`, `decision_log`, `final_review`,) Tj
+T*
+(`source_media_review`, `video_analysis_brief`) Tj
+T*
+(- Character animation: `character_design`, `rig_plan`, `pose_library`,) Tj
+T*
+(`action_timeline`, `character_qa_report`) Tj
+T*
+() Tj
+T*
+(#### Composition Runtimes \(3 engines\)) Tj
+T*
+(1. **Remotion** \(Node.js/React\): Explainer, data-driven, React scene stack,) Tj
+T*
+(TalkingHead avatar) Tj
+T*
+(2. **HyperFrames** \(Node.js?22/HTML/CSS/GSAP\): Kinetic typography, product promos,) Tj
+T*
+(SVG character rigs) Tj
+T*
+(3. **FFmpeg** \(Local\): Concat/trim, subtitle burn-in) Tj
+T*
+() Tj
+T*
+(**HARD RULE**: Agent MUST present both Remotion and HyperFrames when both available) Tj
+T*
+(before locking `render_runtime`.) Tj
+T*
+() Tj
+T*
+(#### Quality Gates \(Enforced, Not Suggested\)) Tj
+T*
+(1. **Human approval gates**: Checkpoint writer rejects `completed` without) Tj
+T*
+(`human_approved=True`) Tj
+T*
+(2. **Pre-compose validation**: Blocks render on delivery promise violation, critical) Tj
+T*
+(slideshow risk, missing renderer) Tj
+T*
+(3. **Post-render self-review**: ffprobe, 4-frame extraction, audio levels, promise) Tj
+T*
+(verification, subtitle check) Tj
+T*
+(4. **Slideshow risk scoring**: 6 dimensions \(repetition, decorative visuals, weak) Tj
+T*
+(motion, weak shot intent, typography overreliance, unsupported cinematic claims\)) Tj
+T*
+(5. **Source media inspection**: Probes every user file before planning) Tj
+T*
+() Tj
+T*
+(#### Budget Governance) Tj
+T*
+(- **Modes**: `observe` | `warn` \(default\) | `cap`) Tj
+T*
+(- **Total budget**: $10.00 default) Tj
+T*
+(- **Reserve holdback**: 10%) Tj
+T*
+(- **Single-action approval**: $0.50 threshold) Tj
+T*
+(- **New paid tool approval**: Required on first use) Tj
+T*
+(- **Lifecycle**: `estimate\(\)` ? `reserve\(\)` ? `reconcile\(\)`) Tj
+T*
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 2496 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+() Tj
+T*
+(#### Security Posture \(Verified\)) Tj
+T*
+(- ? **No `shell=True`** anywhere in codebase) Tj
+T*
+(- ? All subprocess calls use `shutil.which\(\)` for Windows .cmd resolution) Tj
+T*
+(- ? **Network guard test** \(`test_network_guard.py`\) blocks outbound connections in) Tj
+T*
+(test suite) Tj
+T*
+(- ? **API keys only in `.env`** \(gitignored via `.gitignore`\)) Tj
+T*
+(- ? **No `eval`/`exec`/`os.system`** usage found) Tj
+T*
+(- ? **Cost tracker** prevents surprise bills with approval thresholds) Tj
+T*
+(- ? **No runtime LLM API calls** — the coding assistant IS the LLM) Tj
+T*
+() Tj
+T*
+(#### Provider Ecosystem \(60+ integrations\)) Tj
+T*
+(- **Video Generation**: 20+ \(Kling, Seedance, Veo, Runway, WAN, Hunyuan, CogVideo,) Tj
+T*
+(LTX, Pexels, Pixabay, Archive.org, NASA, Wikimedia\)) Tj
+T*
+(- **Image Generation**: 15+ \(FLUX, Imagen, Grok, GPT Image, Seedream, Recraft, Atlas,) Tj
+T*
+(local diffusion\)) Tj
+T*
+(- **TTS**: 10+ \(ElevenLabs, Google 700+ voices, Kling, OpenAI, Piper local, Azure\)) Tj
+T*
+(- **Music**: Suno, ElevenLabs Music, local library) Tj
+T*
+() Tj
+T*
+(#### Style System) Tj
+T*
+(- 5 playbooks: `clean-professional`, `premium-minimalist`, `flat-motion-graphics`,) Tj
+T*
+(`minimalist-diagram`, `anime-ghibli`) Tj
+T*
+(- Validated against `schemas/styles/playbook.schema.json`) Tj
+T*
+(- `ink-sketch` \(Ink Theater\) is a style ID, not YAML playbook) Tj
+T*
+() Tj
+T*
+(#### Backlot Living Storyboard) Tj
+T*
+(- Local FastAPI + SSE server watching `projects/` directory) Tj
+T*
+(- Live board shows stages, script, filmstrip with takes/renders, creative gates) Tj
+T*
+(- `python -m backlot open <project-id>` opens project board) Tj
+T*
+(- Replay runs from timestamps) Tj
+T*
+() Tj
+T*
+(### Android Termux + Ubuntu proot Compatibility Assessment) Tj
+T*
+() Tj
+T*
+(#### Requirements Met ?) Tj
+T*
+(- Python 3.10+ \(Termux provides 3.11+\)) Tj
+T*
+(- Git \(standard in Termux\)) Tj
+T*
+(- pip/venv \(works in proot\)) Tj
+T*
+() Tj
+T*
+(#### Needs Installation ?) Tj
+T*
+(- FFmpeg: `pkg install ffmpeg`) Tj
+T*
+(- Node.js 22+: Termux has nodejs-lts but version needs verification) Tj
+T*
+(- npm/npx: May have filesystem issues in proot) Tj
+T*
+() Tj
+T*
+(#### Limitations ??) Tj
+T*
+(- **No CUDA**: Local video generation \(WAN, Hunyuan, CogVideo\) won't work) Tj
+T*
+(- **ARM64 compilation**: torch, diffusers may fail to compile) Tj
+T*
+(- **Memory constraints**: Phone RAM limits large models) Tj
+T*
+(- **Blender**: ARM64 Linux binary availability uncertain) Tj
+T*
+ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 25 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 1853 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+() Tj
+T*
+(#### Zero-API-Key Paths That Should Work) Tj
+T*
+(- Piper TTS \(offline, CPU\)) Tj
+T*
+(- Archive.org/NASA/Wikimedia stock footage) Tj
+T*
+(- FFmpeg composition \(always available\)) Tj
+T*
+(- Remotion \(if Node.js works\) — animated stills) Tj
+T*
+(- Character animation \(SVG/GSAP, local\)) Tj
+T*
+() Tj
+T*
+(### Verified Facts vs Assumptions) Tj
+T*
+() Tj
+T*
+(#### Verified Facts \(from code inspection\)) Tj
+T*
+(- [x] 181 tool modules discovered via registry) Tj
+T*
+(- [x] 12 pipeline manifests in `pipeline_defs/`) Tj
+T*
+(- [x] 20 JSON artifact schemas in `schemas/artifacts/`) Tj
+T*
+(- [x] 5 style playbooks in `styles/`) Tj
+T*
+(- [x] 3 composition runtimes \(Remotion, HyperFrames, FFmpeg\)) Tj
+T*
+(- [x] No shell=True anywhere in codebase) Tj
+T*
+(- [x] Network guard test prevents paid API calls in test suite) Tj
+T*
+(- [x] All tools inherit from BaseTool with ToolContract) Tj
+T*
+(- [x] Checkpoint system enforces human approval gates) Tj
+T*
+(- [x] Budget tracker with estimate/reserve/reconcile lifecycle) Tj
+T*
+() Tj
+T*
+(#### Assumptions \(need verification in target environment\)) Tj
+T*
+(- [ ] HyperFrames works on ARM64 Node.js \(vendored npm package\)) Tj
+T*
+(- [ ] Remotion studio renders correctly in proot environment) Tj
+T*
+(- [ ] Local video generation tools compile on ARM64 \(torch, diffusers\)) Tj
+T*
+(- [ ] Full test suite passes in Termux environment) Tj
+T*
+(- [ ] Backlot server starts and serves in proot) Tj
+T*
+(- [ ] Blender binary available for ARM64 Linux) Tj
+T*
+() Tj
+T*
+(### Next Actions) Tj
+T*
+(1. Run `make preflight` to see actual capability envelope) Tj
+T*
+(2. Run `make test-contracts` to validate tool contracts) Tj
+T*
+(3. Run `make demo` to render zero-key demo videos) Tj
+T*
+(4. Test Android Termux + Ubuntu proot setup) Tj
+T*
+(5. Document any ARM64-specific issues found) Tj
+T*
+ET
+endstream
+endobj
+25 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 26
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000183 00000 n 
+0000000310 00000 n 
+0000002700 00000 n 
+0000002827 00000 n 
+0000005583 00000 n 
+0000005710 00000 n 
+0000008363 00000 n 
+0000008491 00000 n 
+0000011122 00000 n 
+0000011251 00000 n 
+0000013506 00000 n 
+0000013635 00000 n 
+0000016179 00000 n 
+0000016308 00000 n 
+0000018960 00000 n 
+0000019089 00000 n 
+0000021556 00000 n 
+0000021685 00000 n 
+0000024399 00000 n 
+0000024528 00000 n 
+0000027077 00000 n 
+0000027206 00000 n 
+0000029112 00000 n 
+trailer
+<< /Size 26 /Root 1 0 R >>
+startxref
+29183
+%%EOF

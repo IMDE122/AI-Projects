@@ -1,0 +1,214 @@
+{
+  "phone_specs": {
+    "width": 360,
+    "height": 640,
+    "ram_mb": 4096,
+    "storage_gb": 128,
+    "os_version": "Android 14",
+    "termux_version": "0.118.0",
+    "ollama_model": "phi-3-mini",
+    "ollama_ram_mb": 2048
+  },
+  "simulation_time": "2026-11-23T15:12:34.908033",
+  "final_state": "complete",
+  "total_captures": 17,
+  "total_steps": 7,
+  "errors": [],
+  "screen_captures": [
+    {
+      "timestamp": "2026-11-23T15:12:34.194399",
+      "state": "idle",
+      "screen_content": "Phone initialized",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.195905",
+      "state": "pipeline_running",
+      "screen_content": "Starting daily pipeline run",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.196026",
+      "state": "pipeline_running",
+      "screen_content": "Running: Environment Check",
+      "metadata": {
+        "step": "Environment Check"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.300977",
+      "state": "pipeline_running",
+      "screen_content": "Step 'Environment Check' success: Environment ready",
+      "metadata": {
+        "step": "Environment Check",
+        "status": "success"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.301042",
+      "state": "pipeline_running",
+      "screen_content": "Running: Scraping Trends (5 sources)",
+      "metadata": {
+        "step": "Scraping Trends (5 sources)"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.401217",
+      "state": "pipeline_running",
+      "screen_content": "Step 'Scraping Trends (5 sources)' success: Scraped 5 sources, 23 items",
+      "metadata": {
+        "step": "Scraping Trends (5 sources)",
+        "status": "success"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.401252",
+      "state": "pipeline_running",
+      "screen_content": "Running: Scoring & Ranking Topics",
+      "metadata": {
+        "step": "Scoring & Ranking Topics"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.501411",
+      "state": "pipeline_running",
+      "screen_content": "Step 'Scoring & Ranking Topics' success: Top 5 topics ranked",
+      "metadata": {
+        "step": "Scoring & Ranking Topics",
+        "status": "success"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.501448",
+      "state": "pipeline_running",
+      "screen_content": "Running: Generating Content (4 platforms)",
+      "metadata": {
+        "step": "Generating Content (4 platforms)"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.601685",
+      "state": "pipeline_running",
+      "screen_content": "Step 'Generating Content (4 platforms)' success: Content for X, TikTok, FB, YT",
+      "metadata": {
+        "step": "Generating Content (4 platforms)",
+        "status": "success"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.601728",
+      "state": "pipeline_running",
+      "screen_content": "Running: Fallback Media Chain (Level 1\u21925)",
+      "metadata": {
+        "step": "Fallback Media Chain (Level 1\u21925)"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.701890",
+      "state": "pipeline_running",
+      "screen_content": "Step 'Fallback Media Chain (Level 1\u21925)' success: Media: Level 2 (stock video)",
+      "metadata": {
+        "step": "Fallback Media Chain (Level 1\u21925)",
+        "status": "success"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.701933",
+      "state": "pipeline_running",
+      "screen_content": "Running: Browser Automation (3 platforms)",
+      "metadata": {
+        "step": "Browser Automation (3 platforms)"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.802186",
+      "state": "pipeline_running",
+      "screen_content": "Step 'Browser Automation (3 platforms)' success: Posted to YT, TT, FB",
+      "metadata": {
+        "step": "Browser Automation (3 platforms)",
+        "status": "success"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.802490",
+      "state": "pipeline_running",
+      "screen_content": "Running: Logging & Summary",
+      "metadata": {
+        "step": "Logging & Summary"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.902878",
+      "state": "pipeline_running",
+      "screen_content": "Step 'Logging & Summary' success: Pipeline complete",
+      "metadata": {
+        "step": "Logging & Summary",
+        "status": "success"
+      }
+    },
+    {
+      "timestamp": "2026-11-23T15:12:34.902992",
+      "state": "complete",
+      "screen_content": "Pipeline Complete - All posts published",
+      "metadata": {}
+    }
+  ],
+  "pipeline_steps": [
+    {
+      "step_name": "Environment Check",
+      "start_time": "2026-11-23T15:12:34.195989",
+      "end_time": "2026-11-23T15:12:34.296186",
+      "status": "success",
+      "output": "Environment ready",
+      "duration_seconds": 0.100197
+    },
+    {
+      "step_name": "Scraping Trends (5 sources)",
+      "start_time": "2026-11-23T15:12:34.301027",
+      "end_time": "2026-11-23T15:12:34.401162",
+      "status": "success",
+      "output": "Scraped 5 sources, 23 items",
+      "duration_seconds": 0.100135
+    },
+    {
+      "step_name": "Scoring & Ranking Topics",
+      "start_time": "2026-11-23T15:12:34.401242",
+      "end_time": "2026-11-23T15:12:34.501356",
+      "status": "success",
+      "output": "Top 5 topics ranked",
+      "duration_seconds": 0.100114
+    },
+    {
+      "step_name": "Generating Content (4 platforms)",
+      "start_time": "2026-11-23T15:12:34.501438",
+      "end_time": "2026-11-23T15:12:34.601631",
+      "status": "success",
+      "output": "Content for X, TikTok, FB, YT",
+      "duration_seconds": 0.100193
+    },
+    {
+      "step_name": "Fallback Media Chain (Level 1\u21925)",
+      "start_time": "2026-11-23T15:12:34.601716",
+      "end_time": "2026-11-23T15:12:34.701833",
+      "status": "success",
+      "output": "Media: Level 2 (stock video)",
+      "duration_seconds": 0.100117
+    },
+    {
+      "step_name": "Browser Automation (3 platforms)",
+      "start_time": "2026-11-23T15:12:34.701922",
+      "end_time": "2026-11-23T15:12:34.802066",
+      "status": "success",
+      "output": "Posted to YT, TT, FB",
+      "duration_seconds": 0.100144
+    },
+    {
+      "step_name": "Logging & Summary",
+      "start_time": "2026-11-23T15:12:34.802441",
+      "end_time": "2026-11-23T15:12:34.902722",
+      "status": "success",
+      "output": "Pipeline complete",
+      "duration_seconds": 0.100281
+    }
+  ]
+}

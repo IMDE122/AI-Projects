@@ -1,0 +1,121 @@
+<resources>
+    <!-- Base application theme -->
+    <style name="Theme.FuturisticTerminal" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/neon_cyan</item>
+        <item name="colorPrimaryVariant">@color/neon_cyan_dark</item>
+        <item name="colorOnPrimary">@color/black</item>
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/neon_magenta</item>
+        <item name="colorSecondaryVariant">@color/neon_magenta_dark</item>
+        <item name="colorOnSecondary">@color/black</item>
+
+        <!-- Background colors -->
+        <item name="android:colorBackground">@color/deep_black</item>
+        <item name="colorSurface">@color/dark_surface</item>
+        <item name="colorOnSurface">@color/primary_text</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Window -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+
+        <!-- Typography -->
+        <item name="textAppearanceHeadline1">@style/TextAppearance.FuturisticTerminal.Headline1</item>
+        <item name="textAppearanceHeadline2">@style/TextAppearance.FuturisticTerminal.Headline2</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.FuturisticTerminal.Body1</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.FuturisticTerminal.Body2</item>
+    </style>
+
+    <!-- No ActionBar theme -->
+    <style name="Theme.FuturisticTerminal.NoActionBar" parent="Theme.FuturisticTerminal">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- Splash theme -->
+    <style name="Theme.FuturisticTerminal.Splash" parent="Theme.FuturisticTerminal">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Custom text appearances -->
+    <style name="TextAppearance.FuturisticTerminal.Headline1" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textColor">@color/neon_cyan</item>
+    </style>
+
+    <style name="TextAppearance.FuturisticTerminal.Headline2" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textColor">@color/neon_magenta</item>
+    </style>
+
+    <style name="TextAppearance.FuturisticTerminal.Body1" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textColor">@color/primary_text</item>
+    </style>
+
+    <style name="TextAppearance.FuturisticTerminal.Body2" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textColor">@color/secondary_text</item>
+    </style>
+
+    <!-- Terminal text style -->
+    <style name="TextAppearance.FuturisticTerminal.Terminal" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+        <item name="android:textColor">@color/primary_text</item>
+    </style>
+
+    <!-- Button styles -->
+    <style name="Widget.FuturisticTerminal.Button.Holographic" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/transparent</item>
+        <item name="strokeColor">@color/neon_cyan</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="cornerRadius">8dp</item>
+        <item name="android:textColor">@color/neon_cyan</item>
+        <item name="fontFamily">@font/jetbrains_mono</item>
+    </style>
+
+    <style name="Widget.FuturisticTerminal.Button.Holographic.Accent" parent="Widget.FuturisticTerminal.Button.Holographic">
+        <item name="strokeColor">@color/neon_magenta</item>
+        <item name="android:textColor">@color/neon_magenta</item>
+    </style>
+
+    <!-- Card style -->
+    <style name="Widget.FuturisticTerminal.Card.Holographic" parent="Widget.Material3.CardView">
+        <item name="cardBackgroundColor">@color/card_background</item>
+        <item name="strokeColor">@color/neon_cyan</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <!-- Progress indicator -->
+    <style name="Widget.FuturisticTerminal.ProgressIndicator.Holographic" parent="Widget.Material3.ProgressIndicator.Linear">
+        <item name="trackColor">@color/dark_surface</item>
+        <item name="indicatorColor">@color/neon_cyan</item>
+        <item name="trackCornerRadius">4dp</item>
+        <item name="trackThickness">4dp</item>
+    </style>
+
+    <!-- Tab layout -->
+    <style name="Widget.FuturisticTerminal.TabLayout" parent="Widget.Material3.TabLayout.Primary">
+        <item name="tabIndicatorColor">@color/neon_cyan</item>
+        <item name="tabSelectedTextColor">@color/neon_cyan</item>
+        <item name="tabUnselectedTextColor">@color/secondary_text</item>
+        <item name="tabTextAppearance">@style/TextAppearance.FuturisticTerminal.Tab</item>
+    </style>
+
+    <style name="TextAppearance.FuturisticTerminal.Tab" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

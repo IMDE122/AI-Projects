@@ -1,0 +1,18 @@
+# Local configuration - Copy to local.properties and fill in values
+# This file is gitignored and should not be committed
+
+# Android SDK location (auto-detected if not set)
+# sdk.dir=/Users/username/Library/Android/sdk
+
+# API Keys - NEVER commit these to version control
+# freellmapi.key=freellmapi-69aefe1e9a735f460d688b8cea6501444b2517a7b87a5db7
+# freellmapi.base_url=https://api.freellmapi.com
+
+# Keystore for release builds
+# KEYSTORE_PATH=keystore.jks
+# KEYSTORE_PASSWORD=your_keystore_password
+# KEY_ALIAS=your_key_alias
+# KEY_PASSWORD=your_key_password
+
+# Build configuration
+# org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8

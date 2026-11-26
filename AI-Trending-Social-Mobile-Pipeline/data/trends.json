@@ -1,0 +1,67 @@
+{
+  "items": {
+    "claude-bughunter": {
+      "source": "GitHub Trending",
+      "date": "2026-11-23",
+      "score": 94,
+      "description": "82 skills for automated red-teaming, +10.5K stars this week"
+    },
+    "superpowers": {
+      "source": "GitHub Trending",
+      "date": "2026-11-23",
+      "score": 89,
+      "description": "Agentic skills framework & dev methodology, +6.1K stars"
+    },
+    "ponytail": {
+      "source": "GitHub Trending",
+      "date": "2026-11-23",
+      "score": 85,
+      "description": "Code graphs & tooling for code-understanding pipelines, +5.4K stars"
+    },
+    "ecc": {
+      "source": "GitHub Trending",
+      "date": "2026-11-23",
+      "score": 87,
+      "description": "Enterprise code-review agent with PR automation, +5.1K stars"
+    },
+    "html-anything": {
+      "source": "GitHub Trending",
+      "date": "2026-11-23",
+      "score": 83,
+      "description": "HTML-centric agent for web-scraping & DOM manipulation, +4.8K stars"
+    },
+    "ai-agents-viral": {
+      "source": "X/Twitter",
+      "date": "2026-11-23",
+      "score": 80,
+      "description": "Viral discussions about AI agent infrastructure"
+    },
+    "reddit-ml-discussions": {
+      "source": "Reddit",
+      "date": "2026-11-23",
+      "score": 75,
+      "description": "Hot discussions on r/MachineLearning, r/LocalLLaMA, r/artificial"
+    },
+    "hacker-news-ai": {
+      "source": "Hacker News",
+      "date": "2026-11-23",
+      "score": 78,
+      "description": "AI-related stories on HN front page (Riemann Hypothesis, OpenAI governance)"
+    },
+    "techcrunch-ai-news": {
+      "source": "TechCrunch",
+      "date": "2026-11-23",
+      "score": 72,
+      "description": "Latest AI articles: OpenAI governance, Riemann Hypothesis, AI agents in messaging"
+    }
+  },
+  "sources": [
+    "GitHub Trending",
+    "X/Twitter",
+    "Reddit",
+    "Hacker News",
+    "TechCrunch"
+  ],
+  "generated_at": "2026-11-23T15:34:52.344451",
+  "total": 9
+}

@@ -1,0 +1,68 @@
+# Gradle
+.gradle/
+build/
+*/build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration
+local.properties
+*.jks
+keystore.jks
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.o
+*.so
+
+# Coverage
+coverage/
+*.ec
+*.exec
+
+# Generated files
+generated/
+out/
+
+# Caches
+.caches/
+kotlin-cache/
+
+# Test reports
+**/build/reports/
+
+# Release artifacts
+release/
+
+# Secrets
+*.key
+*.pem
+*.crt
+secrets/
+
+# Plugin build
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio
+*.hprof
