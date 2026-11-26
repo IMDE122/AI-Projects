@@ -1,0 +1,27 @@
+{
+  "name": "imde-bridge-test-package",
+  "version": "1.0.0",
+  "description": "Test package for IMDE Browser Bridge file transfer",
+  "author": "IMDE Bridge System",
+  "created": "2026-11-24",
+  "purpose": "Verify upload/download via bridge",
+  "endpoints": {
+    "upload": "POST http://localhost:8765/api/upload",
+    "download": "GET http://localhost:8765/api/download/bridge-test-package.json",
+    "list": "GET http://localhost:8765/api/files",
+    "websocket": "ws://localhost:8765"
+  },
+  "testInstructions": {
+    "step1": "Start bridge: /bridge",
+    "step2": "Upload: curl -X POST -F \"files=@bridge-test-package.json\" http://localhost:8765/api/upload",
+    "step3": "Download: curl -O http://localhost:8765/api/download/bridge-test-package.json",
+    "step4": "Verify: cat bridge-test-package.json"
+  },
+  "sampleData": {
+    "agents": 9,
+    "teams": 6,
+    "skills": 424,
+    "ecosystemPath": "~/.claude/imde-ecosystem"
+  },
+  "message": "If you can read this, the bridge file transfer is working! 🎉"
+}

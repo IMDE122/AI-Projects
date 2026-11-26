@@ -1,0 +1,17 @@
+IMDE Browser Bridge Test File
+===============================
+Timestamp: 2026-11-24
+Purpose: Verify upload/download functionality
+Status: Test file for bridge verification
+
+This file was created to test the IMDE Browser Bridge
+upload and download capabilities.
+
+If you can read this file after downloading from the bridge,
+the file transfer system is working correctly!
+
+Bridge endpoints tested:
+- POST /api/upload
+- GET /api/download/:filename
+- GET /api/files
+- WebSocket ws://localhost:8765

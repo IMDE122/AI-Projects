@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>IMDE File Bridge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05050a;
+      --bg-elevated: #0a0a12;
+      --fg: #e8e8f0;
+      --fg-muted: #5a5a7a;
+      --fg-subtle: #3a3a5a;
+      --accent: #00ff88;
+      --accent-dim: #00cc6a;
+      --accent-glow: rgba(0, 255, 136, 0.35);
+      --accent-strong: rgba(0, 255, 136, 0.6);
+      --warning: #ffaa00;
+      --error: #ff3366;
+      --info: #00aaff;
+      --card: #0c0c16;
+      --card-hover: #11111e;
+      --border: #1e1e32;
+      --border-bright: #2e2e4a;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    @media (max-width: 640px) { html { font-size: 14px; } }
+    @media (min-width: 1024px) { html { font-size: 16px; } }
+    @media (min-width: 1440px) { html { font-size: 17px; } }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .bg-grid {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,255,136,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0,170,255,0.03) 0%, transparent 50%),
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      background-attachment: fixed;
+    }
+    @media (max-width: 768px) { .bg-grid { background-attachment: scroll; } }
+
+    .glow { text-shadow: 0 0 24px var(--accent-glow); }
+
+    .glass {
+      background: linear-gradient(135deg, rgba(12,12,22,0.9), rgba(10,10,18,0.95));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .glass:hover { border-color: var(--border-bright); box-shadow: var(--shadow-lg); }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+      color: var(--bg);
+      border: none;
+      padding: 0.875rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-secondary { background: linear-gradient(135deg, var(--info), #0088cc); }
+    .btn-secondary:hover:not(:disabled) { box-shadow: 0 8px 32px rgba(0,170,255,0.3); }
+    .btn-danger { background: linear-gradient(135deg, var(--error), #cc2255); }
+    .btn-danger:hover:not(:disabled) { box-shadow: 0 8px 32px rgba(255,51,102,0.3); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--fg); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,255,136,0.05); }
+    .btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--error); flex-shrink: 0; }
+    .status-dot.connected { background: var(--accent); box-shadow: 0 0 12px var(--accent-glow); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2rem);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .drop-zone::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(var(--radius) + 2px);
+      background: linear-gradient(135deg, var(--accent), var(--info));
+      opacity: 0;
+      transition: opacity var(--transition);
+      z-index: -1;
+    }
+    .drop-zone.drag-over { border-color: var(--accent); background: rgba(0,255,136,0.06); }
+    .drop-zone.drag-over::before { opacity: 1; }
+    .drop-zone:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+    .toast-container { position: fixed; top: clamp(1rem, 2vh, 1.5rem); right: clamp(1rem, 2vw, 1.5rem); z-index: 1000; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none; }
+    .toast {
+      pointer-events: auto;
+      background: linear-gradient(135deg, var(--card), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.875rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 280px;
+      max-width: clamp(300px, 90vw, 420px);
+      box-shadow: var(--shadow-lg);
+      animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: top right;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(100%) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    .toast.leaving { animation: slideOut 0.2s ease-in forwards; }
+    @keyframes slideOut { to { opacity: 0; transform: translateX(100%) scale(0.95); } }
+    .toast.success { border-left: 4px solid var(--accent); }
+    .toast.error { border-left: 4px solid var(--error); }
+    .toast.warning { border-left: 4px solid var(--warning); }
+    .toast.info { border-left: 4px solid var(--info); }
+    .toast-icon { width: 20px; height: 20px; flex-shrink: 0; }
+    .toast-content { flex: 1; min-width: 0; }
+    .toast-title { font-weight: 600; font-size: 0.9rem; }
+    .toast-message { font-size: 0.8rem; color: var(--fg-muted); margin-top: 0.125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .file-item {
+      background: linear-gradient(135deg, var(--card), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .file-item:hover { border-color: var(--border-bright); box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+    .file-item.complete { border-color: rgba(0,255,136,0.3); }
+    .file-preview { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; background: var(--bg); }
+    .video-preview { width: 80px; height: 45px; border-radius: 8px; flex-shrink: 0; }
+    .file-icon { width: 56px; height: 56px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--bg); border: 1px solid var(--border); flex-shrink: 0; color: var(--fg-muted); }
+    .file-info { flex: 1; min-width: 0; }
+    .file-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta { font-size: 0.75rem; color: var(--fg-muted); margin-top: 0.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .progress-bar { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; width: 100%; min-width: 120px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--info)); border-radius: 3px; transition: width 0.2s ease-out; width: 0%; }
+    .upload-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--fg-muted); }
+
+    .empty-state {
+      text-align: center;
+      padding: clamp(2rem, 6vh, 4rem) 1.5rem;
+      color: var(--fg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .empty-state svg { opacity: 0.4; width: clamp(48px, 10vw, 80px); height: clamp(48px, 10vw, 80px); }
+
+    .app-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1rem, 2vw, 1.5rem); max-width: 1400px; margin: 0 auto; }
+    @media (min-width: 768px) { .app-grid { grid-template-columns: minmax(0, 480px) 1fr; } }
+    @media (min-width: 1200px) { .app-grid { grid-template-columns: minmax(0, 520px) 1fr; } }
+
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 0.75rem clamp(1rem, 2vw, 1.5rem);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      color: var(--fg-muted);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .tab-btn::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: center; transition: transform var(--transition); }
+    .tab-btn:hover { color: var(--fg); }
+    .tab-btn.active { color: var(--accent); }
+    .tab-btn.active::after { transform: scaleX(1); }
+    .tab-content { display: none; animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .agent-card {
+      background: linear-gradient(135deg, var(--card), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      transition: all var(--transition);
+    }
+    .agent-card:hover { border-color: var(--accent); box-shadow: 0 4px 24px rgba(0,255,136,0.08); transform: translateY(-2px); }
+    .agent-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+    .agent-avatar { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--info)); display: flex; align-items: center; justify-content: center; color: var(--bg); font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+
+    .log-entry { padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 0.5rem; font-size: 0.85rem; background: var(--bg); border: 1px solid var(--border); overflow-wrap: break-word; animation: slideInLog 0.2s ease-out; }
+    @keyframes slideInLog { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    .log-entry.info { border-left: 4px solid var(--info); }
+    .log-entry.success { border-left: 4px solid var(--accent); }
+    .log-entry.warning { border-left: 4px solid var(--warning); }
+    .log-entry.error { border-left: 4px solid var(--error); }
+    .log-entry.system { border-left: 4px solid #aa00ff; }
+
+    .progress-bar { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; width: 100%; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--info)); border-radius: 3px; transition: width 0.3s ease-out; width: 0%; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+    .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+    .header-bar { padding: clamp(0.75rem, 1.5vh, 1.25rem) 0; }
+    .section-title { font-size: clamp(1.125rem, 2.5vw, 1.375rem); font-weight: 700; }
+    .section-subtitle { color: var(--fg-muted); font-size: clamp(0.875rem, 2vw, 1rem); margin-top: 0.25rem; }
+
+    @media (max-width: 640px) {
+      .drop-zone { padding: 2rem 1rem; }
+      .file-item { padding: 0.875rem; gap: 0.75rem; }
+      .file-preview { width: 48px; height: 48px; }
+      .btn { padding: 0.75rem 1.25rem; font-size: 0.9rem; }
+      .tabs { padding-bottom: 0; }
+    }
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      .header-bar { padding: 0.5rem 0; }
+      .drop-zone { padding: 1.5rem 1rem; }
+      .empty-state { padding: 1.5rem; }
+    }
+
+    /* Task queue indicator */
+    .task-indicator {
+      position: fixed;
+      bottom: clamp(1rem, 2vh, 1.5rem);
+      left: clamp(1rem, 2vw, 1.5rem);
+      z-index: 999;
+      background: linear-gradient(135deg, var(--card), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .task-indicator.active { display: flex; }
+    .task-indicator .spinner { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="bg-grid">
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  <div class="task-indicator" id="taskIndicator" aria-live="polite">
+    <div class="spinner"></div>
+    <span id="taskIndicatorText">Task running...</span>
+  </div>
+
+  <header class="header-bar container" style="position: sticky; top: 0; z-index: 100; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 70%, transparent 100%); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-dim)] flex items-center justify-center shadow-lg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#05050a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold glow">IMDE File Bridge</h1>
+          <p class="text-sm text-[var(--fg-muted)]">Upload • Download • Agents</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-full glass">
+          <span class="status-dot" id="connectionStatus" aria-label="Connection status"></span>
+          <span class="text-sm mono" id="connectionText">Disconnected</span>
+        </div>
+        <span class="text-xs mono text-[var(--fg-muted)] hidden sm:inline" id="clientId">—</span>
+      </div>
+    </header>
+
+  <main class="container">
+    <div class="glass p-4 sm:p-5 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <label for="wsUrl" class="sr-only">WebSocket URL</label>
+          <input type="text" id="wsUrl" value="" class="flex-1 min-w-0 px-4 py-3 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-base mono placeholder-[var(--fg-subtle)] focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-glow)]" placeholder="WebSocket URL (auto-detected)">
+          <button class="btn px-6" id="connectBtn" onclick="connect()" aria-label="Connect to WebSocket">Connect</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="btn-secondary" onclick="getEcosystemStatus()">Ecosystem Status</button>
+          <button class="btn-ghost" onclick="location.reload()" aria-label="Refresh page">⟳ Refresh</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Main navigation">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="showTab('upload', event)">📤 Upload</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="showTab('download', event)">📥 Download</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="showTab('agents', event)">🤖 Agents</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="showTab('logs', event)">📜 Logs</button>
+    </div>
+
+    <div id="tab-upload" class="tab-content active glass p-5 sm:p-6" role="tabpanel">
+      <header class="mb-6">
+        <h2 class="section-title">Upload Files</h2>
+        <p class="section-subtitle">Click or drag any files — images, videos, documents, archives (max 500MB each)</p>
+      </header>
+
+      <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Drop zone for file upload" aria-describedby="dropHint">
+        <input type="file" id="fileInput" multiple style="display:none" onchange="handleFiles(this.files)" aria-label="File upload input">
+        <svg class="mx-auto mb-3 text-[var(--fg-muted)]" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <p class="text-lg font-medium">Drop files here or click to browse</p>
+        <p id="dropHint" class="text-sm text-[var(--fg-muted)] mt-1">Images, videos, PDFs, ZIPs, code — any file type</p>
+        <p class="text-xs text-[var(--fg-subtle)] mt-2">Max 500MB per file • Original filenames preserved</p>
+      </div>
+
+      <div id="uploadQueue" class="mt-6 space-y-3" role="list" aria-label="Upload queue" aria-live="polite">
+        <div class="empty-state" id="uploadEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p class="font-medium">No files queued</p>
+          <p class="text-sm">Drop files or click the zone above to start</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-download" class="tab-content glass p-5 sm:p-6" role="tabpanel">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        <div>
+          <h2 class="section-title">Downloads</h2>
+          <p class="section-subtitle">Server files ready for download</p>
+        </div>
+        <button class="btn-secondary" onclick="loadServerFiles()" aria-label="Refresh file list from server">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Refresh File List</span>
+        </button>
+      </div>
+      <div id="downloadList" class="space-y-3" role="list" aria-label="Downloadable files">
+        <div class="empty-state" id="downloadEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <p class="font-medium">No files listed yet</p>
+          <p class="text-sm">Click "Refresh File List" to load server files</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-agents" class="tab-content glass p-5 sm:p-6" role="tabpanel">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        <div>
+          <h2 class="section-title">IMDE Agents</h2>
+          <p class="section-subtitle">9 specialized agents across 6 teams</p>
+        </div>
+        <button class="btn-ghost" onclick="loadAgents()" aria-label="Refresh agent list">⟳ Refresh</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="agentGrid" role="list" aria-label="Available agents">
+        <div class="empty-state py-8" id="agentEmpty">
+          <p class="font-medium">Connect WebSocket to load agents</p>
+        </div>
+      </div>
+
+      <section class="mt-8 pt-6 border-t border-[var(--border)]" aria-labelledby="workflowTitle">
+        <h3 id="workflowTitle" class="font-bold text-lg mb-4">Run Team Workflow</h3>
+        <div class="flex flex-wrap gap-2 mb-4" role="group" aria-label="Team workflow presets">
+          <button class="btn-ghost text-sm" onclick="runTeamWorkflow('Architecture')" aria-label="Run Architecture team">🏗️ Architecture</button>
+          <button class="btn-ghost text-sm" onclick="runTeamWorkflow('Development')" aria-label="Run Development team">💻 Development</button>
+          <button class="btn-ghost text-sm" onclick="runTeamWorkflow('Quality')" aria-label="Run Quality team">✅ Quality</button>
+          <button class="btn-ghost text-sm" onclick="runTeamWorkflow('FullProject')" aria-label="Run Full Project team">🚀 Full Team</button>
+        </div>
+        <label for="customTask" class="sr-only">Custom task description</label>
+        <input type="text" id="customTask" placeholder="Custom task description..." class="w-full px-4 py-3 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-base placeholder-[var(--fg-subtle)] focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-glow)] mb-4" aria-label="Custom task description">
+        <button class="btn w-full" onclick="runCustomTask()" aria-label="Run custom task">Run Custom Task</button>
+        <div id="taskProgress" class="mt-4 hidden" aria-live="polite">
+          <div class="progress-bar" aria-label="Task progress"><div class="progress-fill" id="taskProgressBar"></div></div>
+          <p class="text-sm text-[var(--fg-muted)] mt-2 text-center" id="taskProgressText">Initializing...</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="tab-logs" class="tab-content glass p-5 sm:p-6" role="tabpanel">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+        <h2 class="section-title">Activity Log</h2>
+        <button class="btn-ghost" onclick="clearLogs()" aria-label="Clear all logs">🗑 Clear Logs</button>
+      </div>
+      <div id="logContainer" class="max-h-[60vh] sm:max-h-[70vh] overflow-y-auto space-y-2" role="log" aria-live="polite" aria-label="Activity log">
+        <div class="log-entry system"><span class="mono">[SYSTEM]</span> IMDE File Bridge ready. Upload works via REST API. Connect WebSocket for agent features.</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="task-indicator" id="taskIndicator" aria-live="polite">
+    <div class="spinner"></div>
+    <span id="taskIndicatorText">Task running...</span>
+  </div>
+
+  <script>
+    // ==================== STATE ====================
+    let ws = null;
+    let clientId = null;
+    let uploadedFiles = new Set();
+    let taskQueue = [];
+    let progressTimer = null;
+
+    // ==================== TOAST NOTIFICATIONS ====================
+    function showToast(message, type = 'info', title = null) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.setAttribute('role', 'alert');
+      toast.setAttribute('aria-live', 'polite');
+
+      const icons = {
+        success: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
+        error: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        warning: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        info: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+      };
+
+      toast.innerHTML = `
+        ${icons[type] || icons.info}
+        <div class="toast-content">
+          ${title ? `<div class="toast-title">${title}</div>` : ''}
+          <div class="toast-message">${escapeHtml(String(message))}</div>
+        </div>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('leaving');
+        setTimeout(() => toast.remove(), 200);
+      }, 5000);
+
+      toast.addEventListener('click', () => {
+        toast.classList.add('leaving');
+        setTimeout(() => toast.remove(), 200);
+      });
+    }
+
+    // ==================== LOGGING ====================
+    function log(message, type = 'info') {
+      const container = document.getElementById('logContainer');
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      const time = new Date().toLocaleTimeString();
+      entry.innerHTML = `<span class="mono">[${time}]</span> ${escapeHtml(String(message))}`;
+      container.insertBefore(entry, container.firstChild);
+      while (container.children.length > 200) container.removeChild(container.lastChild);
+    }
+
+    function clearLogs() {
+      document.getElementById('logContainer').innerHTML = '';
+      log('Logs cleared', 'system');
+    }
+
+    // ==================== CONNECTION ====================
+    function getDefaultWsUrl() {
+      const host = window.location.hostname;
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return `${protocol}//${host}:8765`;
+    }
+
+    async function connect() {
+      const url = document.getElementById('wsUrl').value || getDefaultWsUrl();
+      document.getElementById('wsUrl').value = url;
+
+      if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+
+      log(`Connecting to ${url}...`, 'info');
+      const btn = document.getElementById('connectBtn');
+      btn.disabled = true;
+      btn.textContent = 'Connecting...';
+
+      try {
+        ws = new WebSocket(url);
+
+        ws.onopen = () => {
+          log('WebSocket connected!', 'success');
+          showToast('Connected to IMDE Bridge', 'success', 'WebSocket');
+          document.getElementById('connectionStatus').classList.add('connected');
+          document.getElementById('connectionText').textContent = 'Connected';
+          btn.textContent = 'Connected';
+          btn.disabled = true;
+          send({ type: 'register', capabilities: ['upload', 'download', 'agents', 'local-fs', 'custom-task'], userAgent: navigator.userAgent });
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const msg = JSON.parse(event.data);
+            handleMessage(msg);
+          } catch (e) {
+            log('Message parse error: ' + e.message, 'error');
+          }
+        };
+
+        ws.onclose = () => {
+          log('WebSocket disconnected', 'warning');
+          showToast('WebSocket disconnected', 'warning');
+          document.getElementById('connectionStatus').classList.remove('connected');
+          document.getElementById('connectionText').textContent = 'Disconnected';
+          btn.disabled = false;
+          btn.textContent = 'Connect';
+          ws = null;
+        };
+
+        ws.onerror = () => {
+          log('WebSocket connection error', 'error');
+          showToast('Connection error', 'error');
+        };
+      } catch (e) {
+        log('Connection failed: ' + e.message, 'error');
+        showToast('Connection failed: ' + e.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Connect';
+      }
+    }
+
+    function send(msg) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify(msg));
+        return true;
+      }
+      return false;
+    }
+
+    function handleMessage(msg) {
+      switch (msg.type) {
+        case 'welcome':
+          clientId = msg.clientId;
+          document.getElementById('clientId').textContent = `Client #${clientId}`;
+          log(`Registered as client #${clientId}`, 'system');
+          break;
+        case 'registered':
+          log('Capabilities registered', 'success');
+          loadAgents();
+          break;
+        case 'ecosystem_status':
+          log(`Ecosystem: ${msg.data.agents} agents, ${msg.data.teams} teams, ${msg.data.skills} skills`, 'info');
+          break;
+        case 'task_started':
+          log(`Task started`, 'info');
+          showTaskProgress(true, 'Running...');
+          showTaskIndicator(true, 'Task running...');
+          break;
+        case 'task_completed':
+          log('Task completed!', 'success');
+          showToast('Task completed!', 'success');
+          showTaskProgress(false, 'Complete');
+          showTaskIndicator(false);
+          if (msg.result) log(JSON.stringify(msg.result).substring(0, 300), 'system');
+          break;
+        case 'task_error':
+          log(`Task error: ${msg.error}`, 'error');
+          showToast('Task failed: ' + msg.error, 'error');
+          showTaskProgress(false);
+          showTaskIndicator(false);
+          break;
+        case 'custom_task_result':
+          log(`Custom task result: ${JSON.stringify(msg.result).substring(0, 300)}`, 'success');
+          showToast('Custom task completed', 'success', 'Custom Task');
+          showTaskIndicator(false);
+          break;
+        case 'custom_task_error':
+          log(`Custom task error: ${msg.error}`, 'error');
+          showToast('Custom task failed: ' + msg.error, 'error');
+          showTaskIndicator(false);
+          break;
+        case 'agents_list':
+          displayAgents(msg.agents);
+          break;
+        case 'skills_list':
+          displaySkills(msg.skills);
+          break;
+        case 'tools_list':
+          displayTools(msg.tools);
+          break;
+        case 'error':
+          log(msg.message, 'error');
+          showToast(msg.message, 'error');
+          break;
+        default:
+          log(`Unknown: ${msg.type}`, 'warning');
+      }
+    }
+
+    function getEcosystemStatus() {
+      if (ws?.readyState === WebSocket.OPEN) send({ type: 'get_ecosystem_status' });
+      else fetch('/api/status').then(r=>r.json()).then(d=>log(JSON.stringify(d), 'info')).catch(e=>log(e.message, 'error'));
+    }
+
+    // ==================== FILE UPLOAD (REST) ====================
+    function handleFiles(files) {
+      const queue = document.getElementById('uploadQueue');
+      document.getElementById('uploadEmpty').style.display = 'none';
+
+      Array.from(files).forEach(file => {
+        const fileKey = `${file.name}-${file.size}-${file.lastModified}`;
+        if (uploadedFiles.has(fileKey)) {
+          log(`Skipping duplicate: ${file.name}`, 'warning');
+          showToast('Duplicate skipped: ' + file.name, 'warning');
+          return;
+        }
+        uploadedFiles.add(fileKey);
+
+        const id = 'up_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        const div = document.createElement('div');
+        div.className = 'file-item';
+        div.id = id;
+        div.setAttribute('role', 'listitem');
+        div.setAttribute('aria-label', `Uploading ${file.name}`);
+        div.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="file-name">${escapeHtml(file.name)}</div>
+            <div class="file-meta">${(file.size/1024/1024).toFixed(2)} MB · ${file.type || 'unknown'}</div>
+          </div>
+          <div class="progress-bar" style="min-width: 140px;" aria-label="Upload progress"><div class="progress-fill" id="prog-${id}"></div></div>
+        `;
+        queue.prepend(div);
+        uploadFile(file, id);
+      });
+    }
+
+    function uploadFile(file, id) {
+      const prog = document.getElementById(`prog-${id}`);
+      const item = document.getElementById(id);
+      const fd = new FormData();
+      fd.append('files', file);
+
+      const xhr = new XMLHttpRequest();
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable && prog) prog.style.width = (e.loaded / e.total) * 100 + '%';
+      };
+      xhr.onload = () => {
+        if (xhr.status < 200 || xhr.status >= 300) {
+          log(`Upload failed (HTTP ${xhr.status}): ${file.name}`, 'error');
+          showToast('Upload failed: ' + file.name, 'error', 'Upload Failed');
+          uploadedFiles.delete(`${file.name}-${file.size}-${file.lastModified}`);
+          if (item) item.style.opacity = '0.5';
+          return;
+        }
+        if (prog) prog.style.width = '100%';
+        if (item) item.classList.add('complete');
+        try {
+          const res = JSON.parse(xhr.responseText);
+          if (res.success && res.files?.[0]) {
+            const f = res.files[0];
+            log(`Uploaded: ${f.originalName} (${f.fileId})`, 'success');
+            showToast('Upload complete: ' + f.originalName, 'success', 'Upload Complete');
+          }
+        } catch (e) {}
+      };
+      xhr.onerror = () => {
+        log('Upload failed: network error', 'error');
+        showToast('Upload failed: ' + file.name, 'error', 'Upload Failed');
+        uploadedFiles.delete(`${file.name}-${file.size}-${file.lastModified}`);
+        if (item) item.style.opacity = '0.5';
+      };
+      xhr.open('POST', '/api/upload');
+      xhr.send(fd);
+    }
+
+    // ==================== DOWNLOADS ====================
+    async function loadServerFiles() {
+      const btn = document.querySelector('#tab-download button[onclick^="loadServerFiles"]');
+      if (btn) { btn.disabled = true; btn.innerHTML = '<svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> Loading...'; }
+
+      try {
+        const res = await fetch('/api/files');
+        if (!res.ok) throw new Error('Server file listing not available');
+        const data = await res.json();
+        displayServerFiles(data.files || []);
+        log(`Loaded ${data.files?.length || 0} server files`, 'success');
+        showToast(`Found ${data.files?.length || 0} files on server`, 'success', 'File List Updated');
+      } catch (e) {
+        log('Could not list server files directly', 'warning');
+        showToast('Could not load file list', 'warning');
+      }
+      if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Refresh File List</span>'; }
+    }
+
+    function displayServerFiles(files) {
+      const list = document.getElementById('downloadList');
+      document.getElementById('downloadEmpty').style.display = 'none';
+
+      if (!files.length) {
+        list.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><p class="font-medium">No files on server</p></div>';
+        return;
+      }
+
+      list.innerHTML = files.map(f => `
+        <div class="file-item" role="listitem">
+          <div class="file-info flex-1 min-w-0">
+            <div class="file-name">${escapeHtml(f.originalName || f.name)}</div>
+            <div class="file-meta">${(f.size/1024).toFixed(1)} KB · ${f.type || 'file'} · ${new Date(f.modified).toLocaleString()}</div>
+            <div class="file-meta" style="color:var(--fg-subtle);font-size:0.7rem">Source: ${f.source} · Stored: ${escapeHtml(f.name)}</div>
+          </div>
+          <button class="btn btn-sm" data-path="${escapeHtml(f.path)}" onclick="downloadFile(this.dataset.path)" aria-label="Download ${escapeHtml(f.originalName || f.name)}">⬇ Download</button>
+        </div>
+      `).join('');
+    }
+
+    function downloadFile(path) {
+      const a = document.createElement('a');
+      a.href = '/api/download/' + encodeURIComponent(path.split('/').pop());
+      a.download = path.split('/').pop();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      log(`Downloading: ${path}`, 'success');
+      showToast('Downloading: ' + path.split('/').pop(), 'success', 'Download Started');
+    }
+
+    // ==================== AGENTS ====================
+    function loadAgents() { send({ type: 'execute', name: 'list_agents', params: {} }); }
+
+    function displayAgents(agents) {
+      const grid = document.getElementById('agentGrid');
+      document.getElementById('agentEmpty').style.display = 'none';
+      grid.innerHTML = agents.map(a => `
+        <article class="agent-card" role="listitem">
+          <header class="agent-header">
+            <div>
+              <div class="font-bold text-lg">${escapeHtml(a.name)}</div>
+              <div class="text-sm text-[var(--fg-muted)] mt-0.5">${escapeHtml(a.role)}</div>
+            </div>
+            <span class="status-dot ${a.status === 'VERIFIED' ? 'connected' : ''}" aria-label="${a.status}"></span>
+          </header>
+          <div class="text-xs text-[var(--fg-muted)] mb-3">${escapeHtml(a.category)}</div>
+          <div class="flex flex-wrap gap-1">
+            ${(a.capabilities || []).slice(0, 4).map(c => `<span class="skill-tag" style="font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:4px;background:var(--bg);border:1px solid var(--border);color:var(--fg-muted)">${escapeHtml(c)}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function displaySkills(skills) {
+      log(`Skills available: ${(skills || []).length}`, 'info');
+    }
+
+    function displayTools(tools) {
+      log(`Tools available: ${(tools || []).length}`, 'info');
+    }
+
+    function runTeamWorkflow(team) {
+      const task = document.getElementById('customTask').value || `Execute ${team} team workflow`;
+      send({ type: 'run_agent_task', task, team });
+      log(`Running ${team} team: ${task}`, 'info');
+      showToast(`Started ${team} team workflow`, 'success', 'Workflow Started');
+    }
+
+    function runCustomTask() {
+      const task = document.getElementById('customTask').value;
+      if (!task) { log('Enter a task first', 'warning'); showToast('Enter a task description', 'warning'); return; }
+      // Send via WebSocket for real-time updates
+      if (ws?.readyState === WebSocket.OPEN) {
+        send({ type: 'custom_task', task });
+        showTaskIndicator(true, 'Custom task running...');
+        showTaskProgress(true, 'Sending to agents...');
+        log(`Custom task sent: ${task}`, 'info');
+        showToast('Custom task sent to agents', 'success', 'Task Sent');
+      } else {
+        // Fallback to REST
+        fetch('/api/execute', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'skill', name: 'deep-research', params: { query: task } })
+        }).then(r => r.json()).then(d => {
+          log(`Custom task result: ${JSON.stringify(d).substring(0, 300)}`, 'success');
+          showToast('Custom task completed', 'success', 'Task Complete');
+        }).catch(e => {
+          log('Custom task error: ' + e.message, 'error');
+          showToast('Custom task failed', 'error');
+        });
+      }
+    }
+
+    function showTaskProgress(show, text) {
+      const el = document.getElementById('taskProgress');
+      const bar = document.getElementById('taskProgressBar');
+      const txt = document.getElementById('taskProgressText');
+      if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+      if (show) {
+        el.classList.remove('hidden');
+        bar.style.width = '10%';
+        txt.textContent = text || 'Running...';
+        let p = 10;
+        progressTimer = setInterval(() => { p = Math.min(95, p + Math.random() * 8); bar.style.width = p + '%'; }, 400);
+      } else {
+        bar.style.width = '100%';
+        txt.textContent = text || 'Complete';
+        setTimeout(() => { el.classList.add('hidden'); bar.style.width = '0%'; }, 1500);
+      }
+    }
+
+    function showTaskIndicator(show, text) {
+      const el = document.getElementById('taskIndicator');
+      const txt = document.getElementById('taskIndicatorText');
+      if (show) {
+        txt.textContent = text || 'Task running...';
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    }
+
+    // ==================== TABS ====================
+    function showTab(name, evt) {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      const tabBtn = evt?.currentTarget || evt?.target;
+      if (tabBtn) { tabBtn.classList.add('active'); tabBtn.setAttribute('aria-selected', 'true'); }
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    // ==================== DROP ZONE — FIXED ====================
+    function initDropZone() {
+      const dz = document.getElementById('dropZone');
+      const fi = document.getElementById('fileInput');
+
+      // Remove old handlers by replacing element
+      const newDz = dz.cloneNode(true);
+      dz.replaceWith(newDz);
+
+      newDz.addEventListener('dragenter', e => { e.preventDefault(); newDz.classList.add('drag-over'); });
+      newDz.addEventListener('dragover', e => { e.preventDefault(); newDz.classList.add('drag-over'); });
+      newDz.addEventListener('dragleave', e => { e.preventDefault(); newDz.classList.remove('drag-over'); });
+      newDz.addEventListener('drop', e => { e.preventDefault(); newDz.classList.remove('drag-over'); handleFiles(e.dataTransfer.files); });
+
+      let clickPending = false;
+      newDz.addEventListener('click', (e) => {
+        if (e.target === fi || e.target.closest('label')) return;
+        if (clickPending) return;
+        clickPending = true;
+        fi.click();
+        setTimeout(() => { clickPending = false; }, 300);
+      });
+
+      newDz.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); }
+      });
+
+      fi.addEventListener('change', e => handleFiles(e.target.files));
+    }
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ==================== INIT ====================
+    document.getElementById('wsUrl').value = (() => {
+      const host = window.location.hostname;
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return `${protocol}//${host}:8765`;
+    })();
+
+    log('IMDE File Bridge ready. Upload works via REST API. Auto-connecting WebSocket...', 'system');
+
+    // Auto-connect WebSocket on page load
+    function autoConnect() {
+      const btn = document.getElementById('connectBtn');
+      if (btn && !btn.disabled && btn.textContent === 'Connect') {
+        connect();
+      }
+    }
+
+    // Initialize everything on DOM ready
+    function initAll() {
+      initDropZone();
+      // Auto-connect WebSocket after a short delay
+      setTimeout(autoConnect, 500);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+  </script>
+</body>
+</html>
