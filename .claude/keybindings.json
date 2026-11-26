@@ -1,0 +1,84 @@
+{
+  "keybindings": [
+    {
+      "key": "ctrl+shift+p",
+      "command": "workbench.action.showCommands"
+    },
+    {
+      "key": "ctrl+p",
+      "command": "workbench.action.quickOpen"
+    },
+    {
+      "key": "ctrl+shift+o",
+      "command": "workbench.action.gotoSymbol"
+    },
+    {
+      "key": "ctrl+shift+m",
+      "command": "workbench.actions.view.problems"
+    },
+    {
+      "key": "ctrl+j",
+      "command": "workbench.action.terminal.toggleTerminal"
+    },
+    {
+      "key": "ctrl+shift+e",
+      "command": "workbench.view.explorer"
+    },
+    {
+      "key": "ctrl+shift+g",
+      "command": "workbench.view.scm"
+    },
+    {
+      "key": "ctrl+shift+d",
+      "command": "workbench.view.debug"
+    },
+    {
+      "key": "ctrl+shift+x",
+      "command": "workbench.view.extensions"
+    },
+    {
+      "key": "ctrl+shift+f",
+      "command": "workbench.action.findInFiles"
+    },
+    {
+      "key": "ctrl+h",
+      "command": "workbench.action.replaceInFiles"
+    },
+    {
+      "key": "ctrl+k ctrl+s",
+      "command": "workbench.action.openGlobalKeybindings"
+    },
+    {
+      "key": "ctrl+shift+/",
+      "command": "editor.action.commentLine"
+    },
+    {
+      "key": "alt+shift+f",
+      "command": "editor.action.formatDocument"
+    },
+    {
+      "key": "f12",
+      "command": "editor.action.revealDefinition"
+    },
+    {
+      "key": "ctrl+f12",
+      "command": "editor.action.goToImplementation"
+    },
+    {
+      "key": "shift+f12",
+      "command": "editor.action.goToReferences"
+    },
+    {
+      "key": "ctrl+shift+r",
+      "command": "workbench.action.quickOpenPreviousRecentlyUsedEditor"
+    },
+    {
+      "key": "ctrl+tab",
+      "command": "workbench.action.openNextRecentlyUsedEditorInGroup"
+    },
+    {
+      "key": "ctrl+shift+tab",
+      "command": "workbench.action.openPreviousRecentlyUsedEditorInGroup"
+    }
+  ]
+}
