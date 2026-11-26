@@ -1,0 +1,36 @@
+{
+  "scene_id": "scene-001",
+  "intent": "describe the dramatic or informational purpose",
+  "duration_seconds": 5,
+  "characters": [],
+  "animation_method": "choose_verified_method",
+  "keyframe_presets": [],
+  "camera": {
+    "movement": "static_or_selected_preset",
+    "framing": "medium"
+  },
+  "caption": {
+    "style_id": "choose_from_caption_registry",
+    "font_family": "verified_installed_font",
+    "animation": "choose_preset",
+    "safe_area": "platform_profile",
+    "text_source": "final_script"
+  },
+  "audio": {
+    "tts_engine": "kokoro",
+    "voice": "verified_voice",
+    "language": "verified_language",
+    "chunk_id": null
+  },
+  "assets": [],
+  "render": {
+    "proxy_first": true,
+    "fps": 24,
+    "resolution": "preview_then_final"
+  },
+  "qc": {
+    "continuity": false,
+    "caption_sync": false,
+    "readability": false
+  }
+}

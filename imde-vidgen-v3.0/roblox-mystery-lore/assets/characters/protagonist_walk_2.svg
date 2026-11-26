@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="400" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Protagonist R15 Rig - Walk Cycle Frame 2 (passing pose) -->
+  <defs>
+    <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDBF8C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E8A87C;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="hairGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C1810;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A0E08;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shirtGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0F0F1A;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="pantsGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#16213E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D1526;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" style="stop-color:#00FFE5;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#00CCB8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#006655;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="275" rx="35" ry="20" fill="url(#pantsGradient)"/>
+
+  <g fill="url(#pantsGradient)">
+    <path d="M75,275 L72,325 Q70,345 90,365 L105,365 Q115,345 112,325 L108,275 Z"/>
+    <path d="M125,275 L128,325 Q130,345 110,365 L95,365 Q85,345 88,325 L92,275 Z"/>
+  </g>
+
+  <g fill="#0D1526">
+    <ellipse cx="90" cy="370" rx="15" ry="8"/>
+    <ellipse cx="110" cy="370" rx="15" ry="8"/>
+  </g>
+
+  <path d="M50,220 Q50,180 70,160 L130,160 Q150,180 150,220 L150,275 Q130,295 100,295 Q70,295 50,275 Z" fill="url(#shirtGradient)"/>
+
+  <g fill="url(#shirtGradient)">
+    <path d="M45,170 L30,250 Q25,260 40,275 L65,275 Q75,260 70,250 L45,170 Z"/>
+    <path d="M155,170 L170,250 Q175,260 160,275 L135,275 Q125,260 130,250 L155,170 Z"/>
+  </g>
+
+  <g fill="url(#skinGradient)">
+    <ellipse cx="40" cy="280" rx="12" ry="10"/>
+    <ellipse cx="160" cy="280" rx="12" ry="10"/>
+  </g>
+
+  <ellipse cx="100" cy="118" rx="40" ry="45" fill="url(#skinGradient)"/>
+
+  <path d="M60,98 Q60,68 80,58 Q100,48 120,58 Q140,68 140,98 Q140,128 100,138 Q60,128 60,98" fill="url(#hairGradient)"/>
+  <path d="M70,88 Q75,73 90,68 Q105,73 110,88 Q110,98 90,103 Q70,98 70,88" fill="#3A2018"/>
+
+  <g>
+    <ellipse cx="85" cy="113" rx="10" ry="12" fill="white"/>
+    <ellipse cx="87" cy="113" rx="5" ry="6" fill="url(#eyeGlow)"/>
+    <ellipse cx="85" cy="110" rx="2" ry="2" fill="white" opacity="0.8"/>
+    <ellipse cx="115" cy="113" rx="10" ry="12" fill="white"/>
+    <ellipse cx="113" cy="113" rx="5" ry="6" fill="url(#eyeGlow)"/>
+    <ellipse cx="115" cy="110" rx="2" ry="2" fill="white" opacity="0.8"/>
+  </g>
+
+  <g stroke="#2C1810" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M75,93 Q85,83 95,93"/>
+    <path d="M125,93 Q115,83 105,93"/>
+  </g>
+
+  <path d="M90,143 Q100,153 110,143" stroke="#2C1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <g transform="translate(160, 280) rotate(-15)">
+    <rect x="-5" y="-50" width="10" height="60" rx="2" fill="#1A1A2E"/>
+    <rect x="-15" y="-60" width="30" height="20" rx="3" fill="#7B2CBF" opacity="0.8"/>
+    <rect x="-10" y="-55" width="20" height="10" rx="2" fill="#00FFE5" opacity="0.6"/>
+  </g>
+
+  <g fill="#0F0F1A">
+    <rect x="55" y="260" width="90" height="12" rx="3"/>
+    <circle cx="85" cy="266" r="4" fill="#7B2CBF" opacity="0.5"/>
+    <circle cx="115" cy="266" r="4" fill="#7B2CBF" opacity="0.5"/>
+  </g>
+</svg>

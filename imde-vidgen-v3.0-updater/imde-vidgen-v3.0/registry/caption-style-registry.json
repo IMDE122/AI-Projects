@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "styles": [
+    {
+      "id": "kinetic",
+      "name": "Kinetic Typography",
+      "use_for": [
+        "energetic narration",
+        "emphasis"
+      ],
+      "animations": [
+        "slide",
+        "scale-pop",
+        "word-stagger"
+      ],
+      "font_categories": [
+        "bold-sans",
+        "condensed-display"
+      ]
+    },
+    {
+      "id": "karaoke",
+      "name": "Karaoke Highlight",
+      "use_for": [
+        "singing",
+        "spoken word",
+        "fast narration"
+      ],
+      "animations": [
+        "word-highlight",
+        "progressive-fill"
+      ],
+      "font_categories": [
+        "bold-sans",
+        "rounded-sans"
+      ]
+    },
+    {
+      "id": "cinematic",
+      "name": "Cinematic",
+      "use_for": [
+        "historical",
+        "emotional",
+        "dramatic"
+      ],
+      "animations": [
+        "fade",
+        "tracking-reveal",
+        "slow-rise"
+      ],
+      "font_categories": [
+        "serif",
+        "humanist-sans"
+      ]
+    },
+    {
+      "id": "comic",
+      "name": "Comic / Pop Art",
+      "use_for": [
+        "cartoon",
+        "comedy",
+        "playful scenes"
+      ],
+      "animations": [
+        "bounce",
+        "pop",
+        "tilt"
+      ],
+      "font_categories": [
+        "comic-display",
+        "heavy-sans"
+      ]
+    },
+    {
+      "id": "typewriter",
+      "name": "Typewriter",
+      "use_for": [
+        "letters",
+        "quotes",
+        "reveals"
+      ],
+      "animations": [
+        "character-reveal",
+        "cursor"
+      ],
+      "font_categories": [
+        "monospace",
+        "typewriter"
+      ]
+    },
+    {
+      "id": "documentary",
+      "name": "Documentary Lower Third",
+      "use_for": [
+        "names",
+        "dates",
+        "locations",
+        "facts"
+      ],
+      "animations": [
+        "lower-third-slide",
+        "wipe"
+      ],
+      "font_categories": [
+        "clean-sans",
+        "condensed-sans"
+      ]
+    },
+    {
+      "id": "neon",
+      "name": "Neon / Futuristic",
+      "use_for": [
+        "technology",
+        "science-fiction"
+      ],
+      "animations": [
+        "glow-pulse",
+        "flicker-subtle"
+      ],
+      "font_categories": [
+        "geometric-sans",
+        "display"
+      ]
+    },
+    {
+      "id": "handdrawn",
+      "name": "Hand-drawn",
+      "use_for": [
+        "illustrated stories",
+        "children's animation"
+      ],
+      "animations": [
+        "draw-on",
+        "organic-pop"
+      ],
+      "font_categories": [
+        "handwritten",
+        "marker"
+      ]
+    },
+    {
+      "id": "accessible",
+      "name": "Accessibility-first",
+      "use_for": [
+        "dense dialogue",
+        "small screens",
+        "accessibility"
+      ],
+      "animations": [
+        "gentle-fade"
+      ],
+      "font_categories": [
+        "high-legibility-sans"
+      ]
+    }
+  ],
+  "selection_policy": "choose per scene or beat; maintain consistency within a sequence; prioritize readability and safe areas",
+  "font_policy": "use installed fonts only; verify glyph coverage and RTL shaping; no silent substitution"
+}

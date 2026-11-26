@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="280" height="480" viewBox="0 0 280 480" xmlns="http://www.w3.org/2000/svg">
+  <!-- Corrupted Entity - Idle Glitch Pose -->
+  <defs>
+    <linearGradient id="voidBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0D0D0D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#050505;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glitchAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF006E;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FB5607;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF006E;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FB5607;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#FF006E;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#8338EC;stop-opacity:0" />
+    </radialGradient>
+    <radialGradient id="weakPoint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00FFE5;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#00CCB8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#006655;stop-opacity:0" />
+    </radialGradient>
+    <filter id="glitchDisplace">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- Core (center of entity) -->
+  <ellipse cx="140" cy="200" rx="60" ry="80" fill="url(#coreGlow)" filter="url(#glitchDisplace)"/>
+
+  <!-- Upper Body Fragments -->
+  <g fill="url(#voidBody)" filter="url(#glitchDisplace)">
+    <!-- Head fragment -->
+    <path d="M140,80 Q180,60 220,100 Q210,140 140,140 Q70,140 60,100 Q100,60 140,80"/>
+    <!-- Left Shoulder fragment -->
+    <path d="M60,140 Q40,140 30,180 Q40,220 60,200 Q70,180 60,140"/>
+    <!-- Right Shoulder fragment -->
+    <path d="M220,140 Q240,140 250,180 Q240,220 220,200 Q210,180 220,140"/>
+  </g>
+
+  <!-- Glitch veins on body -->
+  <g stroke="url(#glitchAccent)" stroke-width="3" fill="none" opacity="0.7" filter="url(#glitchDisplace)">
+    <path d="M140,80 Q140,140 140,200 Q140,280 140,360"/>
+    <path d="M60,180 Q100,180 140,200 Q180,180 220,180"/>
+    <path d="M30,180 Q80,260 140,320 Q200,260 250,180"/>
+  </g>
+
+  <!-- Lower Body Fragments -->
+  <g fill="url(#voidBody)" filter="url(#glitchDisplace)">
+    <!-- Left Leg fragment -->
+    <path d="M80,360 Q90,420 70,480 Q50,460 60,360 Q70,340 80,360"/>
+    <!-- Right Leg fragment -->
+    <path d="M200,360 Q190,420 210,480 Q230,460 220,360 Q210,340 200,360"/>
+  </g>
+
+  <!-- Floating detached fragments -->
+  <g fill="url(#voidBody)" opacity="0.8" filter="url(#glitchDisplace)">
+    <polygon points="300,100 330,120 310,150 280,130" transform="rotate(15 305 125)"/>
+    <polygon points="40,300 70,320 50,350 20,330" transform="rotate(-20 45 325)"/>
+    <polygon points="250,350 280,370 260,400 230,380" transform="rotate(10 255 375)"/>
+    <polygon points="120,50 150,70 130,100 100,80" transform="rotate(-5 125 75)"/>
+    <polygon points="180,420 210,440 190,470 160,450" transform="rotate(25 185 445)"/>
+  </g>
+
+  <!-- Weak Point (Cyan core - same as protagonist's eyes) -->
+  <ellipse cx="140" cy="160" rx="15" ry="18" fill="url(#weakPoint)"/>
+  <ellipse cx="140" cy="160" rx="8" ry="10" fill="#00FFE5"/>
+  <ellipse cx="138" cy="157" rx="3" ry="3" fill="white" opacity="0.9"/>
+
+  <!-- Particle aura -->
+  <g fill="#8338EC" opacity="0.6">
+    <circle cx="140" cy="80" r="3"/>
+    <circle cx="100" cy="180" r="2"/>
+    <circle cx="180" cy="180" r="2"/>
+    <circle cx="80" cy="280" r="3"/>
+    <circle cx="200" cy="280" r="2"/>
+    <circle cx="120" cy="380" r="2"/>
+    <circle cx="160" cy="380" r="3"/>
+    <circle cx="140" cy="440" r="2"/>
+  </g>
+
+  <!-- Outer glitch boundary -->
+  <ellipse cx="140" cy="240" rx="100" ry="160" fill="none" stroke="url(#glitchAccent)" stroke-width="2" stroke-dasharray="10,5" opacity="0.4"/>
+</svg>

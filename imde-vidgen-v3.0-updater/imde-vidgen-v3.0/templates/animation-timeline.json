@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "tracks": [
+    {
+      "name": "character",
+      "type": "rig_or_sprite",
+      "keyframes": []
+    },
+    {
+      "name": "camera",
+      "type": "transform",
+      "keyframes": []
+    },
+    {
+      "name": "captions",
+      "type": "ass_or_motion_graphics",
+      "keyframes": []
+    },
+    {
+      "name": "environment",
+      "type": "layer_transforms",
+      "keyframes": []
+    }
+  ],
+  "interpolation": "ease_in_out",
+  "note": "Template schema only; renderer-specific adapters must validate before use."
+}

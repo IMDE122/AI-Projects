@@ -1,0 +1,10 @@
+file 'assets/scene1_bg.png'
+duration 4.37
+file 'assets/scene2_bg.png'
+duration 4.31
+file 'assets/scene3_bg.png'
+duration 6.53
+file 'assets/scene4_bg.png'
+duration 4.78
+file 'assets/scene5_bg.png'
+duration 5.16

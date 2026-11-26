@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2160" height="1920" viewBox="0 0 2160 1920" xmlns="http://www.w3.org/2000/svg">
+  <!-- Parallax depth 0.3 - Rift structures -->
+  <defs>
+    <linearGradient id="riftStructGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D0D0D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glitchVein" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF006E;stop-opacity:0.6" />
+      <stop offset="50%" style="stop-color:#FB5607;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#FF006E;stop-opacity:0.6" />
+    </linearGradient>
+    <filter id="glitchGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Corrupted floating platforms -->
+  <g fill="url(#riftStructGradient)" filter="url(#glitchGlow)">
+    <!-- Platform 1 -->
+    <path d="M200,800 Q400,750 600,800 Q550,850 200,850 Z"/>
+    <path d="M200,800 Q300,700 400,750 Q350,800 200,850" fill="url(#glitchVein)" opacity="0.4"/>
+
+    <!-- Platform 2 -->
+    <path d="M1000,600 Q1200,550 1400,600 Q1350,650 1000,650 Z"/>
+    <path d="M1000,600 Q1100,500 1200,550 Q1150,600 1000,650" fill="url(#glitchVein)" opacity="0.5"/>
+
+    <!-- Platform 3 -->
+    <path d="M1600,900 Q1800,850 2000,900 Q1950,950 1600,950 Z"/>
+    <path d="M1600,900 Q1700,800 1800,850 Q1750,900 1600,950" fill="url(#glitchVein)" opacity="0.3"/>
+
+    <!-- Platform 4 (large central) -->
+    <path d="M600,1200 Q1080,1100 1560,1200 Q1450,1300 600,1300 Z"/>
+    <g fill="url(#glitchVein)" opacity="0.4">
+      <path d="M600,1200 Q800,1100 1080,1100 Q1000,1150 600,1200"/>
+      <path d="M1080,1100 Q1300,1100 1560,1200 Q1400,1250 1080,1100"/>
+    </g>
+
+    <!-- Platform 5 -->
+    <path d="M300,1500 Q500,1450 700,1500 Q650,1550 300,1550 Z"/>
+    <path d="M300,1500 Q400,1400 500,1450 Q450,1500 300,1550" fill="url(#glitchVein)" opacity="0.3"/>
+
+    <!-- Platform 6 -->
+    <path d="M1500,1400 Q1700,1350 1900,1400 Q1850,1450 1500,1450 Z"/>
+    <path d="M1500,1400 Q1600,1300 1700,1350 Q1650,1400 1500,1450" fill="url(#glitchVein)" opacity="0.4"/>
+  </g>
+
+  <!-- Glitch veins running through structures -->
+  <g stroke="url(#glitchVein)" stroke-width="2" fill="none" opacity="0.5">
+    <path d="M200,800 Q500,600 1000,600 Q1300,800 1600,900"/>
+    <path d="M600,1200 Q1080,1000 1560,1200 Q1700,1400 1900,1400"/>
+    <path d="M300,1500 Q600,1600 1080,1600 Q1400,1500 1700,1450"/>
+  </g>
+
+  <!-- Floating debris -->
+  <g fill="#1A1A2E" opacity="0.6">
+    <rect x="100" y="400" width="40" height="40" rx="5" transform="rotate(12 120 420)"/>
+    <rect x="1900" y="300" width="30" height="30" rx="3" transform="rotate(-25 1915 315)"/>
+    <rect x="500" y="1700" width="50" height="30" rx="5" transform="rotate(18 525 1715)"/>
+    <rect x="1700" y="1750" width="35" height="35" rx="4" transform="rotate(-10 1717 1767)"/>
+  </g>
+</svg>

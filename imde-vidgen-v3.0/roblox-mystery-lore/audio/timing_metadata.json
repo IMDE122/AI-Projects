@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "project": "roblox-mystery-lore",
+  "tts_engine": "Kokoro (sherpa-onnx)",
+  "model": "Kokoro-82M-int8-multi-lang-v1_1",
+  "sample_rate": 24000,
+  "voice_assignments": {
+    "narrator": {
+      "voice_id": 30,
+      "voice_name": "voice_30",
+      "description": "Deep, mysterious narrator"
+    },
+    "protagonist_dialogue": {
+      "voice_id": 10,
+      "voice_name": "voice_10",
+      "description": "Clear, expressive mid-range for avatar"
+    }
+  },
+  "narration_chunks": [
+    {
+      "id": "n01_intro",
+      "scene": 1,
+      "text": "They say every game has its secrets... but some secrets refuse to stay hidden.",
+      "file": "audio/narration/n01_intro.wav",
+      "duration_seconds": 4.131583,
+      "start_time": 0.0,
+      "end_time": 4.131583,
+      "caption_chunks": [
+        { "text": "They say every game has its secrets...", "start": 0.0, "end": 2.0 },
+        { "text": "but some secrets refuse to stay hidden.", "start": 2.1, "end": 4.1 }
+      ]
+    },
+    {
+      "id": "n02_walk",
+      "scene": 2,
+      "text": "Especially when they're guarded by something that doesn't want to be found.",
+      "file": "audio/narration/n02_walk.wav",
+      "duration_seconds": 3.751667,
+      "start_time": 4.131583,
+      "end_time": 7.883250,
+      "caption_chunks": [
+        { "text": "Especially when they're guarded", "start": 4.131583, "end": 5.8 },
+        { "text": "by something that doesn't want to be found.", "start": 5.9, "end": 7.8 }
+      ]
+    },
+    {
+      "id": "n03_warp",
+      "scene": 3,
+      "text": "Down here... the code speaks louder than words.",
+      "file": "audio/narration/n03_warp.wav",
+      "duration_seconds": 3.172917,
+      "start_time": 7.883250,
+      "end_time": 11.056167,
+      "caption_chunks": [
+        { "text": "Down here...", "start": 7.883250, "end": 9.3 },
+        { "text": "the code speaks louder than words.", "start": 9.6, "end": 11.0 }
+      ]
+    },
+    {
+      "id": "n04_navigate",
+      "scene": 4,
+      "text": "They tried to lock it away. But curiosity... never dies.",
+      "file": "audio/narration/n04_navigate.wav",
+      "duration_seconds": 4.380708,
+      "start_time": 11.056167,
+      "end_time": 15.436875,
+      "caption_chunks": [
+        { "text": "They tried to lock it away.", "start": 11.056167, "end": 13.0 },
+        { "text": "But curiosity... never dies.", "start": 13.5, "end": 15.4 }
+      ]
+    },
+    {
+      "id": "n05_console",
+      "scene": 5,
+      "text": "Project... The last admin's final experiment.",
+      "file": "audio/narration/n05_console.wav",
+      "duration_seconds": 2.325333,
+      "start_time": 15.436875,
+      "end_time": 17.762208,
+      "caption_chunks": [
+        { "text": "Project...", "start": 15.436875, "end": 16.4 },
+        { "text": "The last admin's final experiment.", "start": 16.6, "end": 17.7 }
+      ]
+    },
+    {
+      "id": "n06_charge",
+      "scene": 6,
+      "text": "Some doors should stay closed. But I'm not here to follow the rules.",
+      "file": "audio/narration/n06_charge.wav",
+      "duration_seconds": 4.299667,
+      "start_time": 17.762208,
+      "end_time": 22.061875,
+      "caption_chunks": [
+        { "text": "Some doors should stay closed.", "start": 17.762208, "end": 20.0 },
+        { "text": "But I'm not here to follow the rules.", "start": 20.3, "end": 22.0 }
+      ]
+    },
+    {
+      "id": "n07_escape",
+      "scene": 7,
+      "text": "What started as curiosity... becomes a story only you can tell.",
+      "file": "audio/narration/n07_escape.wav",
+      "duration_seconds": 4.058375,
+      "start_time": 22.061875,
+      "end_time": 26.120250,
+      "caption_chunks": [
+        { "text": "What started as curiosity...", "start": 22.061875, "end": 24.0 },
+        { "text": "becomes a story only you can tell.", "start": 24.3, "end": 26.1 }
+      ]
+    },
+    {
+      "id": "n08_item",
+      "scene": 8,
+      "text": "The truth is out there. Waiting for someone curious enough to find it.",
+      "file": "audio/narration/n08_item.wav",
+      "duration_seconds": 4.155000,
+      "start_time": 26.120250,
+      "end_time": 30.275250,
+      "caption_chunks": [
+        { "text": "The truth is out there.", "start": 26.120250, "end": 28.0 },
+        { "text": "Waiting for someone curious enough to find it.", "start": 28.3, "end": 30.2 }
+      ]
+    },
+    {
+      "id": "n09_closing",
+      "scene": 9,
+      "text": "What's YOUR Roblox story? The truth is out there...",
+      "file": "audio/narration/n09_closing.wav",
+      "duration_seconds": 2.763875,
+      "start_time": 30.275250,
+      "end_time": 33.039125,
+      "caption_chunks": [
+        { "text": "What's YOUR Roblox story?", "start": 30.275250, "end": 31.8 },
+        { "text": "The truth is out there...", "start": 32.0, "end": 33.0 }
+      ]
+    }
+  ],
+  "dialogue_chunks": [
+    {
+      "id": "d03_internal",
+      "scene": 3,
+      "character": "protagonist",
+      "text": "Something's down here...",
+      "file": "audio/dialogue/d03_internal.wav",
+      "duration_seconds": 0.855708,
+      "start_time": 10.5,
+      "end_time": 11.355708,
+      "caption_sync": "overlays_n03_warp"
+    },
+    {
+      "id": "d05_discovery",
+      "scene": 5,
+      "character": "protagonist",
+      "text": "Project... I've heard rumors.",
+      "file": "audio/dialogue/d05_discovery.wav",
+      "duration_seconds": 1.979917,
+      "start_time": 17.0,
+      "end_time": 18.979917,
+      "caption_sync": "overlays_n05_console"
+    },
+    {
+      "id": "d06_reaction",
+      "scene": 6,
+      "character": "protagonist",
+      "text": "Whoa... easy!",
+      "file": "audio/dialogue/d06_reaction.wav",
+      "duration_seconds": 1.279292,
+      "start_time": 20.0,
+      "end_time": 21.279292,
+      "caption_sync": "overlays_n06_charge"
+    },
+    {
+      "id": "d08_item",
+      "scene": 8,
+      "character": "protagonist",
+      "text": "You're not supposed to be here...",
+      "file": "audio/dialogue/d08_item.wav",
+      "duration_seconds": 1.904333,
+      "start_time": 29.0,
+      "end_time": 30.904333,
+      "caption_sync": "overlays_n08_item"
+    }
+  ],
+  "total_narration_duration": 33.039125,
+  "total_dialogue_duration": 6.01925,
+  "generation_timestamp": "2026-11-25",
+  "notes": [
+    "OOV words skipped by Kokoro: 'secrets', 'becomes', 'Something's' - pronounced phonetically",
+    "All audio at 24kHz mono WAV",
+    "Narration uses Voice 30 (deep, mysterious)",
+    "Dialogue uses Voice 10 (clear, expressive)",
+    "Timing includes ~0.3s pause between caption chunks for readability",
+    "Dialogue timed to overlay narration at key moments"
+  ]
+}

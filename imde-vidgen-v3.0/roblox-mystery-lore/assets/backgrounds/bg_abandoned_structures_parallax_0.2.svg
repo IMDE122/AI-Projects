@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2160" height="1920" viewBox="0 0 2160 1920" xmlns="http://www.w3.org/2000/svg">
+  <!-- Parallax depth 0.2 - Distant structures -->
+  <defs>
+    <linearGradient id="structGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213E;stop-opacity:1" />
+    </linearGradient>
+    <filter id="windowGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Distant building silhouettes -->
+  <g fill="url(#structGradient)">
+    <!-- Building 1 -->
+    <rect x="100" y="800" width="200" height="600" rx="5"/>
+    <rect x="120" y="850" width="30" height="100" fill="#0F0F1A"/>
+    <rect x="170" y="850" width="30" height="100" fill="#0F0F1A"/>
+    <rect x="120" y="1000" width="30" height="100" fill="#0F0F1A"/>
+    <rect x="170" y="1000" width="30" height="100" fill="#0F0F1A"/>
+    <rect x="120" y="1150" width="30" height="100" fill="#0F0F1A"/>
+    <rect x="170" y="1150" width="30" height="100" fill="#0F0F1A"/>
+
+    <!-- Building 2 -->
+    <rect x="450" y="700" width="150" height="700" rx="5"/>
+    <g fill="#0F0F1A">
+      <rect x="470" y="750" width="20" height="80"/>
+      <rect x="520" y="750" width="20" height="80"/>
+      <rect x="470" y="880" width="20" height="80"/>
+      <rect x="520" y="880" width="20" height="80"/>
+      <rect x="470" y="1010" width="20" height="80"/>
+      <rect x="520" y="1010" width="20" height="80"/>
+      <rect x="470" y="1140" width="20" height="80"/>
+      <rect x="520" y="1140" width="20" height="80"/>
+    </g>
+
+    <!-- Building 3 (taller) -->
+    <rect x="1800" y="600" width="180" height="800" rx="5"/>
+    <g fill="#0F0F1A">
+      <rect x="1820" y="650" width="25" height="90"/>
+      <rect x="1870" y="650" width="25" height="90"/>
+      <rect x="1920" y="650" width="25" height="90"/>
+      <rect x="1820" y="780" width="25" height="90"/>
+      <rect x="1870" y="780" width="25" height="90"/>
+      <rect x="1920" y="780" width="25" height="90"/>
+      <rect x="1820" y="910" width="25" height="90"/>
+      <rect x="1870" y="910" width="25" height="90"/>
+      <rect x="1920" y="910" width="25" height="90"/>
+      <rect x="1820" y="1040" width="25" height="90"/>
+      <rect x="1870" y="1040" width="25" height="90"/>
+      <rect x="1920" y="1040" width="25" height="90"/>
+    </g>
+
+    <!-- Building 4 -->
+    <rect x="1400" y="900" width="220" height="500" rx="5"/>
+    <g fill="#0F0F1A">
+      <rect x="1420" y="950" width="30" height="100"/>
+      <rect x="1470" y="950" width="30" height="100"/>
+      <rect x="1520" y="950" width="30" height="100"/>
+      <rect x="1420" y="1100" width="30" height="100"/>
+      <rect x="1470" y="1100" width="30" height="100"/>
+      <rect x="1520" y="1100" width="30" height="100"/>
+    </g>
+  </g>
+
+  <!-- Faint window glow on one building -->
+  <g filter="url(#windowGlow)" fill="#FFD700" opacity="0.3">
+    <rect x="1835" y="800" width="10" height="10"/>
+    <rect x="1885" y="800" width="10" height="10"/>
+    <rect x="1935" y="800" width="10" height="10"/>
+    <rect x="1835" y="930" width="10" height="10"/>
+    <rect x="1885" y="930" width="10" height="10"/>
+  </g>
+</svg>

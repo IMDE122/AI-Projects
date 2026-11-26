@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="250" viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Corrupted Console Prop -->
+  <defs>
+    <linearGradient id="consoleBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D0D0D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="screenBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#050505;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0A0A0A;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glitchEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7B2CBF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00FFE5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7B2CBF;stop-opacity:1" />
+    </linearGradient>
+    <filter id="screenGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Console body -->
+  <rect x="20" y="20" width="260" height="210" rx="10" fill="url(#consoleBody)" stroke="url(#glitchEdge)" stroke-width="2"/>
+
+  <!-- Screen area -->
+  <rect x="35" y="35" width="230" height="150" rx="5" fill="url(#screenBg)" filter="url(#screenGlow)"/>
+
+  <!-- Screen border glow -->
+  <rect x="35" y="35" width="230" height="150" rx="5" fill="none" stroke="url(#glitchEdge)" stroke-width="1" opacity="0.5"/>
+
+  <!-- Keyboard/base -->
+  <rect x="35" y="195" width="230" height="30" rx="3" fill="#0D0D0D"/>
+  <g fill="#1A1A2E">
+    <rect x="50" y="202" width="15" height="15" rx="2"/>
+    <rect x="70" y="202" width="15" height="15" rx="2"/>
+    <rect x="90" y="202" width="15" height="15" rx="2"/>
+    <rect x="110" y="202" width="15" height="15" rx="2"/>
+    <rect x="130" y="202" width="15" height="15" rx="2"/>
+    <rect x="150" y="202" width="15" height="15" rx="2"/>
+    <rect x="170" y="202" width="15" height="15" rx="2"/>
+    <rect x="190" y="202" width="15" height="15" rx="2"/>
+    <rect x="210" y="202" width="15" height="15" rx="2"/>
+    <rect x="230" y="202" width="15" height="15" rx="2"/>
+  </g>
+
+  <!-- Side vents -->
+  <g fill="#0D0D0D" opacity="0.5">
+    <rect x="10" y="60" width="8" height="80" rx="2"/>
+    <rect x="10" y="160" width="8" height="80" rx="2"/>
+    <rect x="282" y="60" width="8" height="80" rx="2"/>
+    <rect x="282" y="160" width="8" height="80" rx="2"/>
+  </g>
+
+  <!-- Status lights -->
+  <g>
+    <circle cx="260" cy="60" r="6" fill="#FF006E" opacity="0.8"/>
+    <circle cx="260" cy="80" r="6" fill="#7B2CBF" opacity="0.8"/>
+    <circle cx="260" cy="100" r="6" fill="#00FFE5" opacity="0.8"/>
+    <circle cx="260" cy="120" r="6" fill="#FB5607" opacity="0.8"/>
+  </g>
+</svg>

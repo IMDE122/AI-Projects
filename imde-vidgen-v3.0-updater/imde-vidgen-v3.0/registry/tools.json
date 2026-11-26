@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "discovery_policy": "persistent_registry_first",
+  "refresh_triggers": [
+    "first_setup",
+    "explicit_vidgen_refresh_tools",
+    "registered_tool_missing_or_changed"
+  ],
+  "tools": [],
+  "candidate_tools_not_verified": [
+    {
+      "name": "FFmpeg",
+      "role": "scene compilation, filters, subtitles, audio and encoding"
+    },
+    {
+      "name": "whisper.cpp",
+      "role": "optional local transcription for imported audio"
+    },
+    {
+      "name": "Synfig Studio",
+      "role": "2D rigs and tweened/cut-out animation"
+    },
+    {
+      "name": "Krita",
+      "role": "hand-drawn frame animation and artwork"
+    },
+    {
+      "name": "Blender",
+      "role": "advanced compositing and optional 2D/3D scene work"
+    }
+  ],
+  "record_fields": [
+    "name",
+    "version",
+    "path",
+    "platform",
+    "capabilities",
+    "requirements",
+    "limitations",
+    "last_verified",
+    "test_status"
+  ]
+}

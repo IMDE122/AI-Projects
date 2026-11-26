@@ -1,0 +1,1035 @@
+{
+  "schema_version": 1,
+  "project": "roblox-mystery-lore",
+  "animation_style": "cut-out-rigged-2d",
+  "target_fps": 60,
+  "resolution": [1080, 1920],
+  "aspect_ratio": "9:16",
+  "total_duration_seconds": 55,
+  "total_frames": 3300,
+  "scenes": [
+    {
+      "id": 1,
+      "name": "intro_abandoned_place",
+      "start_frame": 0,
+      "end_frame": 300,
+      "duration_seconds": 5,
+      "animation_type": "parallax_pan",
+      "description": "FADE IN: Dark abandoned ROBLOX place. Camera slow pan across empty server.",
+      "layers": [
+        {
+          "name": "bg_sky_fog",
+          "type": "parallax",
+          "depth": 0.0,
+          "speed_factor": 0.05,
+          "asset": "bg_abandoned_sky_fog_parallax_0.0.png",
+          "loop": false,
+          "position": [0, 0],
+          "scale": 1.0
+        },
+        {
+          "name": "bg_distant_structures",
+          "type": "parallax",
+          "depth": 0.2,
+          "speed_factor": 0.15,
+          "asset": "bg_abandoned_structures_parallax_0.2.png",
+          "loop": false,
+          "position": [0, 400],
+          "scale": 1.0
+        },
+        {
+          "name": "bg_mid_ground",
+          "type": "parallax",
+          "depth": 0.5,
+          "speed_factor": 0.35,
+          "asset": "bg_abandoned_midground_parallax_0.5.png",
+          "loop": false,
+          "position": [0, 800],
+          "scale": 1.0
+        },
+        {
+          "name": "bg_foreground_ground",
+          "type": "parallax",
+          "depth": 1.0,
+          "speed_factor": 1.0,
+          "asset": "bg_abandoned_ground_parallax_1.0.png",
+          "loop": true,
+          "position": [0, 1400],
+          "scale": 1.0
+        },
+        {
+          "name": "streetlight",
+          "type": "prop",
+          "asset": "prop_streetlight_flicker.png",
+          "position": [800, 200],
+          "animation": {
+            "type": "flicker",
+            "interval_frames": [30, 45, 60, 90, 120, 150, 180, 210, 240, 270],
+            "opacity_range": [0.3, 1.0]
+          }
+        },
+        {
+          "name": "dust_particles",
+          "type": "particle_system",
+          "emitter_position": [540, 100],
+          "emission_rate": 5,
+          "particle_asset": "fx_dust_mote.png",
+          "lifetime_frames": 120,
+          "gravity": [0, 0.5],
+          "color": "#FFFFFF",
+          "opacity_start": 0.15,
+          "opacity_end": 0.0
+        }
+      ],
+      "camera": {
+        "type": "pan",
+        "start_position": [0, 0],
+        "end_position": [-100, 0],
+        "easing": "ease-in-out",
+        "shake": null
+      },
+      "audio_cue": "narrator_line_1"
+    },
+    {
+      "id": 2,
+      "name": "avatar_walk_to_rift",
+      "start_frame": 300,
+      "end_frame": 660,
+      "duration_seconds": 6,
+      "animation_type": "character_walk_cycle + parallax",
+      "description": "Close-up: Avatar walks on cracked concrete. Stops at glowing purple rift.",
+      "layers": [
+        {
+          "name": "bg_foreground_ground",
+          "type": "parallax",
+          "depth": 1.0,
+          "speed_factor": 1.0,
+          "asset": "bg_abandoned_ground_parallax_1.0.png",
+          "loop": true,
+          "position": [0, 1400],
+          "scale": 1.0
+        },
+        {
+          "name": "rift_glow",
+          "type": "prop",
+          "asset": "prop_rift_purple_glow.png",
+          "position": [540, 1200],
+          "animation": {
+            "type": "pulse_glow",
+            "period_frames": 60,
+            "scale_range": [0.8, 1.2],
+            "opacity_range": [0.6, 1.0],
+            "color": "#7B2CBF"
+          }
+        },
+        {
+          "name": "rift_particles",
+          "type": "particle_system",
+          "emitter_position": [540, 1200],
+          "emission_rate": 15,
+          "particle_asset": "fx_glitch_square_purple.png",
+          "lifetime_frames": 90,
+          "velocity_range": [[-2, 2], [-3, -1]],
+          "color": "#7B2CBF",
+          "opacity_start": 0.8,
+          "opacity_end": 0.0,
+          "scale_range": [0.5, 1.5]
+        }
+      ],
+      "character": {
+        "name": "protagonist",
+        "rig": "char_protagonist_r15_rig.json",
+        "initial_position": [200, 1300],
+        "animation_sequence": [
+          {
+            "pose": "Walk_Cycle",
+            "start_frame": 300,
+            "end_frame": 540,
+            "loop": true,
+            "loop_count": 2,
+            "movement": {
+              "type": "linear",
+              "start": [200, 1300],
+              "end": [540, 1300]
+            }
+          },
+          {
+            "pose": "Walk_Stop",
+            "start_frame": 540,
+            "end_frame": 554,
+            "movement": {
+              "type": "ease-out",
+              "start": [540, 1300],
+              "end": [540, 1300]
+            }
+          },
+          {
+            "pose": "Look_Around",
+            "start_frame": 554,
+            "end_frame": 572,
+            "focus_point": [540, 1200]
+          },
+          {
+            "pose": "Reach_Forward",
+            "start_frame": 572,
+            "end_frame": 582,
+            "target": [540, 1200]
+          },
+          {
+            "pose": "Idle_Breathe",
+            "start_frame": 582,
+            "end_frame": 660,
+            "loop": true
+          }
+        ],
+        "expression_sequence": [
+          { "frame": 300, "expression": "Neutral" },
+          { "frame": 554, "expression": "Curious" },
+          { "frame": 572, "expression": "Determined" },
+          { "frame": 600, "expression": "Neutral" }
+        ]
+      },
+      "camera": {
+        "type": "static",
+        "position": [0, 0],
+        "zoom": 1.0
+      },
+      "audio_cue": "narrator_line_2"
+    },
+    {
+      "id": 3,
+      "name": "reality_warp_transition",
+      "start_frame": 660,
+      "end_frame": 1080,
+      "duration_seconds": 7,
+      "animation_type": "transition_effect + character_entry",
+      "description": "Avatar enters rift. Reality warps - neon corrupted version. Glitch effects.",
+      "layers": [
+        {
+          "name": "transition_glitch",
+          "type": "fullscreen_effect",
+          "effect": "reality_warp",
+          "phases": [
+            { "start": 0, "end": 30, "effect": "desaturate", "intensity": [0, 1] },
+            { "start": 30, "end": 60, "effect": "pixel_sort_vertical", "intensity": [0, 0.5] },
+            { "start": 60, "end": 90, "effect": "chromatic_aberration", "intensity": [0, 15] },
+            { "start": 90, "end": 120, "effect": "color_grade_shift", "from": "#0F0F1A", "to": "#0D0D0D" },
+            { "start": 120, "end": 180, "effect": "oversaturate", "channels": ["magenta", "cyan"], "intensity": [0, 1] },
+            { "start": 180, "end": 420, "effect": "stabilize", "intensity": [1, 0] }
+          ]
+        },
+        {
+          "name": "bg_rift_void",
+          "type": "parallax",
+          "depth": 0.0,
+          "speed_factor": 0.0,
+          "asset": "bg_rift_void_parallax_0.0.png",
+          "opacity_curve": [0, 0, 0.3, 1.0, 1.0]
+        },
+        {
+          "name": "bg_rift_structures",
+          "type": "parallax",
+          "depth": 0.3,
+          "speed_factor": 0.1,
+          "asset": "bg_rift_structures_parallax_0.3.png",
+          "opacity_curve": [0, 0, 0.2, 1.0, 1.0]
+        },
+        {
+          "name": "floating_code_blocks",
+          "type": "parallax",
+          "depth": 0.6,
+          "speed_factor": 0.4,
+          "asset": "bg_rift_codeblocks_parallax_0.6.png",
+          "animation": {
+            "type": "float_drift",
+            "amplitude": [5, 10],
+            "period_frames": [180, 240]
+          }
+        },
+        {
+          "name": "neon_lighting",
+          "type": "prop",
+          "asset": "prop_neon_purple_strips.png",
+          "position": [0, 0],
+          "animation": {
+            "type": "pulse_sync",
+            "period_frames": 120,
+            "color": "#7B2CBF"
+          }
+        }
+      ],
+      "character": {
+        "name": "protagonist",
+        "rig": "char_protagonist_r15_rig.json",
+        "initial_position": [540, 1920],
+        "animation_sequence": [
+          {
+            "pose": "Dash_Escape",
+            "start_frame": 660,
+            "end_frame": 668,
+            "movement": {
+              "type": "ease-out",
+              "start": [540, 1920],
+              "end": [540, 1500]
+            },
+            "effects": ["motion_blur", "outline_flash_#7B2CBF"]
+          },
+          {
+            "pose": "Idle_Breathe",
+            "start_frame": 668,
+            "end_frame": 720,
+            "loop": true
+          },
+          {
+            "pose": "Look_Around",
+            "start_frame": 720,
+            "end_frame": 738,
+            "focus_point": [540, 800]
+          },
+          {
+            "pose": "Reach_Forward",
+            "start_frame": 738,
+            "end_frame": 748,
+            "target": [400, 800]
+          },
+          {
+            "pose": "Idle_Breathe",
+            "start_frame": 748,
+            "end_frame": 1080,
+            "loop": true
+          }
+        ],
+        "expression_sequence": [
+          { "frame": 660, "expression": "Surprised" },
+          { "frame": 668, "expression": "Determined" },
+          { "frame": 720, "expression": "Curious" },
+          { "frame": 748, "expression": "Neutral" }
+        ]
+      },
+      "camera": {
+        "type": "shake",
+        "intensity": 8,
+        "duration_frames": 60,
+        "start_frame": 660
+      },
+      "audio_cue": "narrator_line_3"
+    },
+    {
+      "id": 4,
+      "name": "corrupted_navigation",
+      "start_frame": 1080,
+      "end_frame": 1500,
+      "duration_seconds": 7,
+      "animation_type": "character_navigation + entity_tease",
+      "description": "Avatar navigates floating code blocks. Corrupted entity moves in distance.",
+      "layers": [
+        {
+          "name": "bg_rift_void",
+          "type": "parallax",
+          "depth": 0.0,
+          "speed_factor": 0.05,
+          "asset": "bg_rift_void_parallax_0.0.png"
+        },
+        {
+          "name": "floating_code_blocks",
+          "type": "parallax",
+          "depth": 0.4,
+          "speed_factor": 0.3,
+          "asset": "bg_rift_codeblocks_parallax_0.6.png",
+          "animation": {
+            "type": "float_drift",
+            "amplitude": [8, 15],
+            "period_frames": [200, 300]
+          }
+        },
+        {
+          "name": "error_textures",
+          "type": "prop_animated",
+          "asset": "prop_error_texture_animated.png",
+          "position": [200, 600],
+          "animation": {
+            "type": "texture_flicker",
+            "interval_frames": 20,
+            "frames": ["error_1", "error_2", "error_3", "glitch"]
+          }
+        },
+        {
+          "name": "corrupted_entity_tease",
+          "type": "character",
+          "rig": "char_corrupted_rig.json",
+          "position": [900, 400],
+          "animation_sequence": [
+            {
+              "pose": "Idle_Glitch",
+              "start_frame": 1080,
+              "end_frame": 1380,
+              "loop": true
+            },
+            {
+              "pose": "Observe",
+              "start_frame": 1380,
+              "end_frame": 1398,
+              "focus_point": [540, 1000]
+            },
+            {
+              "pose": "Idle_Glitch",
+              "start_frame": 1398,
+              "end_frame": 1500,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "name": "entity_particles",
+          "type": "particle_system",
+          "emitter_position": [900, 400],
+          "emission_rate": 8,
+          "particle_asset": "fx_glitch_particle_purple.png",
+          "lifetime_frames": 60,
+          "velocity_range": [[-1, 1], [-2, 0]],
+          "color": "#8338EC",
+          "opacity_start": 0.6,
+          "opacity_end": 0.0
+        }
+      ],
+      "character": {
+        "name": "protagonist",
+        "rig": "char_protagonist_r15_rig.json",
+        "initial_position": [540, 1500],
+        "animation_sequence": [
+          {
+            "pose": "Walk_Cycle",
+            "start_frame": 1080,
+            "end_frame": 1260,
+            "loop": true,
+            "loop_count": 1.5,
+            "movement": {
+              "type": "ease-in-out",
+              "start": [540, 1500],
+              "end": [400, 1100]
+            }
+          },
+          {
+            "pose": "Crouch_Examine",
+            "start_frame": 1260,
+            "end_frame": 1272,
+            "focus_point": [300, 1000]
+          },
+          {
+            "pose": "Idle_Breathe",
+            "start_frame": 1272,
+            "end_frame": 1500,
+            "loop": true
+          }
+        ],
+        "expression_sequence": [
+          { "frame": 1080, "expression": "Neutral" },
+          { "frame": 1260, "expression": "Curious" },
+          { "frame": 1380, "expression": "Surprised" },
+          { "frame": 1400, "expression": "Determined" }
+        ]
+      },
+      "camera": {
+        "type": "static",
+        "position": [0, 0],
+        "zoom": 1.0
+      },
+      "audio_cue": "narrator_line_4"
+    },
+    {
+      "id": 5,
+      "name": "console_discovery",
+      "start_frame": 1500,
+      "end_frame": 1920,
+      "duration_seconds": 7,
+      "animation_type": "character_interaction + ui_reveal",
+      "description": "Avatar touches corrupted console. Text flashes: LOG: PROJECT ███. Close-up.",
+      "layers": [
+        {
+          "name": "console_prop",
+          "type": "prop",
+          "asset": "prop_corrupted_console.png",
+          "position": [540, 1000],
+          "animation": {
+            "type": "pulse_glow",
+            "period_frames": 90,
+            "scale_range": [1.0, 1.05],
+            "color": "#7B2CBF"
+          }
+        },
+        {
+          "name": "console_screen",
+          "type": "ui_overlay",
+          "asset": "ui_console_log_project.png",
+          "position": [540, 850],
+          "animation": {
+            "type": "typewriter_reveal",
+            "start_frame": 1530,
+            "end_frame": 1590,
+            "text": "LOG: PROJECT ███ ▓▓▓▓",
+            "cursor_blink_frames": 30
+          }
+        },
+        {
+          "name": "console_particles",
+          "type": "particle_system",
+          "emitter_position": [540, 850],
+          "emission_rate": 10,
+          "particle_asset": "fx_code_fragment.png",
+          "lifetime_frames": 120,
+          "velocity_range": [[-3, 3], [-5, -2]],
+          "color": "#00FFE5",
+          "opacity_start": 1.0,
+          "opacity_end": 0.0
+        }
+      ],
+      "character": {
+        "name": "protagonist",
+        "rig": "char_protagonist_r15_rig.json",
+        "initial_position": [400, 1100],
+        "animation_sequence": [
+          {
+            "pose": "Reach_Forward",
+            "start_frame": 1500,
+            "end_frame": 1510,
+            "target": [540, 1000]
+          },
+          {
+            "pose": "Console_Touch",
+            "start_frame": 1510,
+            "end_frame": 1514,
+            "contact_point": [540, 1000],
+            "effect": "glow_pulse_#7B2CBF"
+          },
+          {
+            "pose": "Crouch_Examine",
+            "start_frame": 1514,
+            "end_frame": 1526,
+            "focus_point": [540, 850]
+          },
+          {
+            "pose": "Emote_Determined",
+            "start_frame": 1526,
+            "end_frame": 1546
+          },
+          {
+            "pose": "Idle_Breathe",
+            "start_frame": 1546,
+            "end_frame": 1920,
+            "loop": true
+          }
+        ],
+        "expression_sequence": [
+          { "frame": 1500, "expression": "Determined" },
+          { "frame": 1510, "expression": "Focused" },
+          { "frame": 1526, "expression": "Curious" },
+          { "frame": 1546, "expression": "Determined" }
+        ]
+      },
+      "camera": {
+        "type": "zoom",
+        "start_zoom": 1.0,
+        "end_zoom": 1.5,
+        "focus_point": [540, 900],
+        "easing": "ease-in-out",
+        "start_frame": 1500,
+        "end_frame": 1530
+      },
+      "audio_cue": "narrator_line_5"
+    },
+    {
+      "id": 6,
+      "name": "entity_charge_escape",
+      "start_frame": 1920,
+      "end_frame": 2280,
+      "duration_seconds": 6,
+      "animation_type": "action_sequence + camera_shake",
+      "description": "Avatar activates console. Entity charges. Avatar dashes/teleports away.",
+      "layers": [
+        {
+          "name": "console_activation",
+          "type": "prop_animated",
+          "asset": "prop_console_activation_sequence.png",
+          "position": [540, 1000],
+          "animation": {
+            "type": "frame_sequence",
+            "frames": 12,
+            "frame_duration": 3,
+            "loop": false,
+            "start_frame": 1920
+          }
+        },
+        {
+          "name": "activation_symbols",
+          "type": "particle_system",
+          "emitter_position": [540, 850],
+          "emission_rate": 30,
+          "burst_frames": [1920, 1925, 1930],
+          "particle_asset": "fx_symbol_rising.png",
+          "lifetime_frames": 180,
+          "velocity_range": [[-5, 5], [-8, -4]],
+          "color": "#00FFE5",
+          "opacity_start": 1.0,
+          "opacity_end": 0.0,
+          "scale_range": [0.5, 2.0],
+          "rotation_range": [0, 360]
+        }
+      ],
+      "characters": [
+        {
+          "name": "protagonist",
+          "rig": "char_protagonist_r15_rig.json",
+          "initial_position": [400, 1100],
+          "animation_sequence": [
+            {
+              "pose": "React_Surprise",
+              "start_frame": 1950,
+              "end_frame": 1956,
+              "trigger": "entity_charge_start"
+            },
+            {
+              "pose": "Dash_Escape",
+              "start_frame": 1956,
+              "end_frame": 1964,
+              "movement": {
+                "type": "ease-out",
+                "start": [400, 1100],
+                "end": [200, 1300]
+              },
+              "effects": ["motion_blur_heavy", "teleport_particles", "outline_flash_#00FFE5"]
+            },
+            {
+              "pose": "Crouch_Examine",
+              "start_frame": 1964,
+              "end_frame": 1976,
+              "focus_point": [900, 400]
+            },
+            {
+              "pose": "Idle_Breathe",
+              "start_frame": 1976,
+              "end_frame": 2280,
+              "loop": true
+            }
+          ],
+          "expression_sequence": [
+            { "frame": 1920, "expression": "Determined" },
+            { "frame": 1950, "expression": "Surprised" },
+            { "frame": 1956, "expression": "Fear" },
+            { "frame": 1976, "expression": "Relief" }
+          ]
+        },
+        {
+          "name": "corrupted_entity",
+          "rig": "char_corrupted_rig.json",
+          "initial_position": [900, 400],
+          "animation_sequence": [
+            {
+              "pose": "Idle_Glitch",
+              "start_frame": 1920,
+              "end_frame": 1950,
+              "loop": true
+            },
+            {
+              "pose": "Charge",
+              "start_frame": 1950,
+              "end_frame": 1962,
+              "movement": {
+                "type": "ease-in",
+                "start": [900, 400],
+                "end": [400, 1100]
+              },
+              "effects": ["trail_#FF006E", "screen_shake"]
+            },
+            {
+              "pose": "Recoil",
+              "start_frame": 1962,
+              "end_frame": 1970,
+              "movement": {
+                "type": "ease-out",
+                "start": [400, 1100],
+                "end": [500, 1150]
+              }
+            },
+            {
+              "pose": "Observe",
+              "start_frame": 1970,
+              "end_frame": 1988,
+              "focus_point": [200, 1300]
+            },
+            {
+              "pose": "Dissipate",
+              "start_frame": 1988,
+              "end_frame": 2008
+            },
+            {
+              "pose": "Idle_Glitch",
+              "start_frame": 2008,
+              "end_frame": 2280,
+              "loop": true,
+              "opacity_curve": [1.0, 0.3]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "type": "shake",
+        "intensity": 15,
+        "duration_frames": 30,
+        "start_frame": 1950,
+        "direction": "horizontal"
+      },
+      "audio_cue": "narrator_line_6"
+    },
+    {
+      "id": 7,
+      "name": "escape_reality_restored",
+      "start_frame": 2280,
+      "end_frame": 2640,
+      "duration_seconds": 6,
+      "animation_type": "transition_reverse + parallax_push",
+      "description": "Avatar escapes rift. Reality re-stabilizes. Abandoned place changed. Item remains.",
+      "layers": [
+        {
+          "name": "transition_restabilize",
+          "type": "fullscreen_effect",
+          "effect": "reality_warp_reverse",
+          "phases": [
+            { "start": 0, "end": 60, "effect": "desaturate_magenta_cyan", "intensity": [1, 0] },
+            { "start": 60, "end": 120, "effect": "chromatic_aberration_reverse", "intensity": [15, 0] },
+            { "start": 120, "end": 180, "effect": "color_grade_shift", "from": "#0D0D0D", "to": "#0F0F1A" },
+            { "start": 180, "end": 240, "effect": "stabilize", "intensity": [0, 1] }
+          ]
+        },
+        {
+          "name": "bg_abandoned_sky_fog",
+          "type": "parallax",
+          "depth": 0.0,
+          "speed_factor": 0.05,
+          "asset": "bg_abandoned_sky_fog_parallax_0.0.png",
+          "opacity_curve": [0.0, 1.0]
+        },
+        {
+          "name": "bg_abandoned_structures",
+          "type": "parallax",
+          "depth": 0.2,
+          "speed_factor": 0.15,
+          "asset": "bg_abandoned_structures_parallax_0.2.png",
+          "opacity_curve": [0.0, 1.0]
+        },
+        {
+          "name": "bg_abandoned_ground",
+          "type": "parallax",
+          "depth": 1.0,
+          "speed_factor": 1.0,
+          "asset": "bg_abandoned_ground_parallax_1.0.png",
+          "opacity_curve": [0.0, 1.0]
+        },
+        {
+          "name": "glowing_item",
+          "type": "prop",
+          "asset": "prop_broken_admin_badge_glow.png",
+          "position": [540, 1400],
+          "animation": {
+            "type": "pulse_glow_slow",
+            "period_frames": 180,
+            "scale_range": [0.9, 1.1],
+            "opacity_range": [0.7, 1.0],
+            "color": "#FFD700"
+          }
+        },
+        {
+          "name": "item_particles",
+          "type": "particle_system",
+          "emitter_position": [540, 1400],
+          "emission_rate": 5,
+          "particle_asset": "fx_gold_mote.png",
+          "lifetime_frames": 120,
+          "velocity_range": [[-1, 1], [-2, 0]],
+          "color": "#FFD700",
+          "opacity_start": 0.8,
+          "opacity_end": 0.0
+        }
+      ],
+      "character": {
+        "name": "protagonist",
+        "rig": "char_protagonist_r15_rig.json",
+        "initial_position": [200, 1300],
+        "animation_sequence": [
+          {
+            "pose": "Walk_Cycle",
+            "start_frame": 2280,
+            "end_frame": 2400,
+            "loop": true,
+            "loop_count": 1,
+            "movement": {
+              "type": "linear",
+              "start": [200, 1300],
+              "end": [400, 1300]
+            }
+          },
+          {
+            "pose": "Walk_Stop",
+            "start_frame": 2400,
+            "end_frame": 2414
+          },
+          {
+            "pose": "Crouch_Examine",
+            "start_frame": 2414,
+            "end_frame": 2426,
+            "focus_point": [540, 1400]
+          },
+          {
+            "pose": "Item_Pickup",
+            "start_frame": 2426,
+            "end_frame": 2436,
+            "target": [540, 1400]
+          },
+          {
+            "pose": "Emote_Curious",
+            "start_frame": 2436,
+            "end_frame": 2456
+          },
+          {
+            "pose": "Idle_Breathe",
+            "start_frame": 2456,
+            "end_frame": 2640,
+            "loop": true
+          }
+        ],
+        "expression_sequence": [
+          { "frame": 2280, "expression": "Relief" },
+          { "frame": 2414, "expression": "Curious" },
+          { "frame": 2436, "expression": "Surprised" },
+          { "frame": 2456, "expression": "Curious" }
+        ]
+      },
+      "camera": {
+        "type": "pan",
+        "start_position": [0, 0],
+        "end_position": [50, 0],
+        "easing": "ease-out",
+        "shake": null
+      },
+      "audio_cue": "narrator_line_7"
+    },
+    {
+      "id": 8,
+      "name": "item_closeup_revelation",
+      "start_frame": 2640,
+      "end_frame": 2940,
+      "duration_seconds": 6,
+      "animation_type": "static_composition + item_focus",
+      "description": "Close-up: Glowing item - broken Admin badge / corrupted script / Roblox coin.",
+      "layers": [
+        {
+          "name": "bg_blur",
+          "type": "background",
+          "asset": "bg_abandoned_ground_parallax_1.0.png",
+          "blur": 20,
+          "opacity": 0.5
+        },
+        {
+          "name": "glowing_item_hero",
+          "type": "prop_hero",
+          "asset": "prop_broken_admin_badge_hero.png",
+          "position": [540, 960],
+          "animation": {
+            "type": "hero_rotate_float",
+            "rotation_period": 360,
+            "float_amplitude": 10,
+            "float_period": 240,
+            "glow_pulse_period": 120,
+            "glow_color": "#FFD700"
+          }
+        },
+        {
+          "name": "item_particles_hero",
+          "type": "particle_system",
+          "emitter_position": [540, 960],
+          "emission_rate": 8,
+          "particle_asset": "fx_gold_mote_large.png",
+          "lifetime_frames": 180,
+          "velocity_range": [[-2, 2], [-3, -1]],
+          "color": "#FFD700",
+          "opacity_start": 1.0,
+          "opacity_end": 0.0,
+          "scale_range": [0.8, 1.5]
+        }
+      ],
+      "character": {
+        "name": "protagonist",
+        "visible": false,
+        "reflection": {
+          "visible": true,
+          "position": [540, 1600],
+          "opacity": 0.15,
+          "animation": "Idle_Breathe"
+        }
+      },
+      "camera": {
+        "type": "static",
+        "position": [0, 0],
+        "zoom": 1.0
+      },
+      "audio_cue": "narrator_line_8"
+    },
+    {
+      "id": 9,
+      "name": "closing_text",
+      "start_frame": 2940,
+      "end_frame": 3240,
+      "duration_seconds": 5,
+      "animation_type": "typography_animation",
+      "description": "FADE OUT: Black screen. Text: \"What's YOUR Roblox story?\"",
+      "layers": [
+        {
+          "name": "black_bg",
+          "type": "background",
+          "color": "#000000",
+          "fade_in": { "start": 0, "end": 30 }
+        },
+        {
+          "name": "closing_text_main",
+          "type": "text_animation",
+          "text": "What's YOUR Roblox story?",
+          "font": "Inter Bold",
+          "font_size": 96,
+          "color": "#FFFFFF",
+          "position": [540, 960],
+          "animation": {
+            "type": "fade_scale",
+            "fade_in": { "start": 30, "end": 90 },
+            "hold": { "start": 90, "end": 270 },
+            "scale_pulse": { "period": 180, "amplitude": 0.05 }
+          }
+        },
+        {
+          "name": "closing_text_sub",
+          "type": "text_animation",
+          "text": "The truth is out there...",
+          "font": "Inter Italic",
+          "font_size": 36,
+          "color": "#FFD700",
+          "position": [540, 1100],
+          "animation": {
+            "type": "fade_in",
+            "start": 120,
+            "end": 180,
+            "delay": 120
+          }
+        }
+      ],
+      "camera": {
+        "type": "static"
+      },
+      "audio_cue": "narrator_line_9"
+    },
+    {
+      "id": 10,
+      "name": "credits",
+      "start_frame": 3240,
+      "end_frame": 3300,
+      "duration_seconds": 2,
+      "animation_type": "text_crawl",
+      "description": "CREDITS: Directed by AI | Created with Kokoro TTS",
+      "layers": [
+        {
+          "name": "credits_text",
+          "type": "text_animation",
+          "text": "Directed by AI  •  Created with Kokoro TTS",
+          "font": "Inter Regular",
+          "font_size": 24,
+          "color": "#666666",
+          "position": [540, 960],
+          "animation": {
+            "type": "fade_in",
+            "start": 0,
+            "end": 30
+          }
+        }
+      ],
+      "camera": {
+        "type": "static"
+      },
+      "audio_cue": "narrator_line_10"
+    }
+  ],
+  "reusable_assets": {
+    "character_rigs": [
+      "char_protagonist_r15_rig.json",
+      "char_corrupted_rig.json"
+    ],
+    "animation_poses": [
+      "Idle_Breathe",
+      "Walk_Cycle",
+      "Walk_Stop",
+      "Look_Around",
+      "Reach_Forward",
+      "Console_Touch",
+      "React_Surprise",
+      "Dash_Escape",
+      "Crouch_Examine",
+      "Item_Pickup",
+      "Emote_Determined",
+      "Emote_Curious"
+    ],
+    "expression_keyframes": [
+      "Neutral",
+      "Determined",
+      "Surprised",
+      "Curious",
+      "Fear",
+      "Relief"
+    ],
+    "parallax_layers": {
+      "abandoned": [
+        { "depth": 0.0, "speed": 0.05, "asset_pattern": "bg_abandoned_*_parallax_0.0.png" },
+        { "depth": 0.2, "speed": 0.15, "asset_pattern": "bg_abandoned_*_parallax_0.2.png" },
+        { "depth": 0.5, "speed": 0.35, "asset_pattern": "bg_abandoned_*_parallax_0.5.png" },
+        { "depth": 1.0, "speed": 1.0, "asset_pattern": "bg_abandoned_*_parallax_1.0.png" }
+      ],
+      "rift": [
+        { "depth": 0.0, "speed": 0.0, "asset_pattern": "bg_rift_*_parallax_0.0.png" },
+        { "depth": 0.3, "speed": 0.1, "asset_pattern": "bg_rift_*_parallax_0.3.png" },
+        { "depth": 0.6, "speed": 0.4, "asset_pattern": "bg_rift_*_parallax_0.6.png" }
+      ]
+    },
+    "particle_systems": [
+      "dust_motes",
+      "rift_particles_purple",
+      "glitch_particles_purple",
+      "code_fragments_cyan",
+      "symbols_rising_cyan",
+      "entity_trail_magenta",
+      "gold_motes",
+      "gold_motes_large"
+    ],
+    "effects": [
+      "reality_warp",
+      "reality_warp_reverse",
+      "flicker",
+      "pulse_glow",
+      "pulse_glow_slow",
+      "hero_rotate_float",
+      "texture_flicker",
+      "typewriter_reveal",
+      "motion_blur",
+      "motion_blur_heavy",
+      "outline_flash",
+      "teleport_particles",
+      "screen_shake"
+    ]
+  },
+  "render_pipeline": {
+    "scene_outputs": "scenes/scene_{id:02d}.mp4",
+    "intermediate_format": "png_sequence (RGBA)",
+    "final_comp": "output/output_1080p.mp4",
+    "platform_variants": [
+      "output_tiktok.mp4",
+      "output_shorts.mp4",
+      "output_reels.mp4"
+    ],
+    "proxy_resolution": [540, 960],
+    "proxy_enabled": true
+  }
+}

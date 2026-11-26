@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "default_engine": "kokoro",
+  "policy": "fixed_default_no_repeated_alternative_tts_discovery",
+  "status": "not_yet_verified_on_user_device",
+  "engine": "Kokoro",
+  "model_candidate": "Kokoro-82M",
+  "installation_path": null,
+  "version": null,
+  "voices": [],
+  "verified_languages": [],
+  "last_verified": null,
+  "verification": {
+    "normal_run": "lightweight availability/version/selected-voice check only",
+    "broad_tts_discovery": "only on explicit maintenance request or if Kokoro is missing",
+    "fallback": "ask user before selecting another engine",
+    "download": "requires explicit user approval"
+  },
+  "notes": [
+    "Do not assume Filipino support; verify installed model and voice documentation.",
+    "Registry fields must be populated only from observed local installation and tests."
+  ]
+}

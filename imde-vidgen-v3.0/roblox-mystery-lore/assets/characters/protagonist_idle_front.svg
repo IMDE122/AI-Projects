@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="400" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Protagonist R15 Rig - Idle Front Pose -->
+  <defs>
+    <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDBF8C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E8A87C;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="hairGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C1810;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A0E08;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shirtGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0F0F1A;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="pantsGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#16213E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D1526;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" style="stop-color:#00FFE5;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#00CCB8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#006655;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Root position indicator (hidden in render) -->
+  <circle cx="100" cy="380" r="5" fill="none" stroke="#FF0000" stroke-width="1" opacity="0"/>
+
+  <!-- Lower Torso / Hips -->
+  <ellipse cx="100" cy="280" rx="35" ry="20" fill="url(#pantsGradient)"/>
+
+  <!-- Legs -->
+  <g fill="url(#pantsGradient)">
+    <!-- Left Leg -->
+    <path d="M75,280 L70,340 Q70,360 85,375 L100,375 Q110,360 110,340 L105,280 Z"/>
+    <!-- Right Leg -->
+    <path d="M125,280 L130,340 Q130,360 115,375 L100,375 Q90,360 90,340 L95,280 Z"/>
+  </g>
+
+  <!-- Feet -->
+  <g fill="#0D1526">
+    <ellipse cx="85" cy="380" rx="15" ry="8"/>
+    <ellipse cx="115" cy="380" rx="15" ry="8"/>
+  </g>
+
+  <!-- Upper Torso -->
+  <path d="M50,220 Q50,180 70,160 L130,160 Q150,180 150,220 L150,280 Q130,300 100,300 Q70,300 50,280 Z" fill="url(#shirtGradient)"/>
+
+  <!-- Arms -->
+  <g fill="url(#shirtGradient)">
+    <!-- Left Arm -->
+    <path d="M45,170 L20,250 Q15,260 30,275 L55,275 Q65,260 60,250 L45,170 Z"/>
+    <!-- Right Arm -->
+    <path d="M155,170 L180,250 Q185,260 170,275 L145,275 Q135,260 140,250 L155,170 Z"/>
+  </g>
+
+  <!-- Hands -->
+  <g fill="url(#skinGradient)">
+    <ellipse cx="30" cy="280" rx="12" ry="10"/>
+    <ellipse cx="170" cy="280" rx="12" ry="10"/>
+  </g>
+
+  <!-- Head -->
+  <ellipse cx="100" cy="120" rx="40" ry="45" fill="url(#skinGradient)"/>
+
+  <!-- Hair -->
+  <path d="M60,100 Q60,70 80,60 Q100,50 120,60 Q140,70 140,100 Q140,130 100,140 Q60,130 60,100" fill="url(#hairGradient)"/>
+  <path d="M70,90 Q75,75 90,70 Q105,75 110,90 Q110,100 90,105 Q70,100 70,90" fill="#3A2018"/>
+
+  <!-- Face -->
+  <!-- Eyes -->
+  <g>
+    <!-- Left Eye -->
+    <ellipse cx="85" cy="115" rx="10" ry="12" fill="white"/>
+    <ellipse cx="87" cy="115" rx="5" ry="6" fill="url(#eyeGlow)"/>
+    <ellipse cx="85" cy="112" rx="2" ry="2" fill="white" opacity="0.8"/>
+    <!-- Right Eye -->
+    <ellipse cx="115" cy="115" rx="10" ry="12" fill="white"/>
+    <ellipse cx="113" cy="115" rx="5" ry="6" fill="url(#eyeGlow)"/>
+    <ellipse cx="115" cy="112" rx="2" ry="2" fill="white" opacity="0.8"/>
+  </g>
+
+  <!-- Eyebrows -->
+  <g stroke="#2C1810" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M75,95 Q85,85 95,95"/>
+    <path d="M125,95 Q115,85 105,95"/>
+  </g>
+
+  <!-- Mouth -->
+  <path d="M90,145 Q100,155 110,145" stroke="#2C1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Tool (Glowing Hammer/Script) - attached to right hand -->
+  <g transform="translate(170, 280) rotate(-30)">
+    <rect x="-5" y="-50" width="10" height="60" rx="2" fill="#1A1A2E"/>
+    <rect x="-15" y="-60" width="30" height="20" rx="3" fill="#7B2CBF" opacity="0.8"/>
+    <rect x="-10" y="-55" width="20" height="10" rx="2" fill="#00FFE5" opacity="0.6"/>
+  </g>
+
+  <!-- Utility Belt -->
+  <g fill="#0F0F1A">
+    <rect x="55" y="265" width="90" height="12" rx="3"/>
+    <circle cx="85" cy="271" r="4" fill="#7B2CBF" opacity="0.5"/>
+    <circle cx="115" cy="271" r="4" fill="#7B2CBF" opacity="0.5"/>
+  </g>
+</svg>

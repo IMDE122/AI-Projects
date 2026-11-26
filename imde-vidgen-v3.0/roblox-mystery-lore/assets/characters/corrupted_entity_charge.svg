@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="280" height="480" viewBox="0 0 280 480" xmlns="http://www.w3.org/2000/svg">
+  <!-- Corrupted Entity - Charge Pose -->
+  <defs>
+    <linearGradient id="voidBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0D0D0D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#050505;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glitchAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF006E;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FB5607;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF006E;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FB5607;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#FF006E;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#8338EC;stop-opacity:0" />
+    </radialGradient>
+    <radialGradient id="weakPoint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00FFE5;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#00CCB8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#006655;stop-opacity:0" />
+    </radialGradient>
+    <filter id="glitchDisplace">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="motionBlur">
+      <feGaussianBlur stdDeviation="4,0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Motion blur trail -->
+  <g fill="url(#voidBody)" filter="url(#motionBlur)" opacity="0.3">
+    <ellipse cx="100" cy="200" rx="50" ry="70"/>
+    <ellipse cx="80" cy="220" rx="40" ry="60"/>
+    <ellipse cx="60" cy="240" rx="30" ry="50"/>
+  </g>
+
+  <!-- Core -->
+  <ellipse cx="140" cy="200" rx="60" ry="80" fill="url(#coreGlow)" filter="url(#glitchDisplace)"/>
+
+  <!-- Upper Body - lunging forward -->
+  <g fill="url(#voidBody)" filter="url(#glitchDisplace)">
+    <path d="M140,60 Q190,40 240,90 Q230,130 140,130 Q50,130 40,90 Q50,40 140,60"/>
+    <path d="M40,130 Q10,130 0,170 Q20,210 40,190 Q50,170 40,130"/>
+    <path d="M240,130 Q270,130 280,170 Q260,210 240,190 Q230,170 240,130"/>
+  </g>
+
+  <!-- Glitch veins - intensified -->
+  <g stroke="url(#glitchAccent)" stroke-width="4" fill="none" opacity="0.9" filter="url(#glitchDisplace)">
+    <path d="M140,60 Q140,130 140,200 Q140,280 140,360"/>
+    <path d="M0,170 Q70,170 140,200 Q210,170 280,170"/>
+    <path d="M140,200 Q100,300 80,400"/>
+    <path d="M140,200 Q180,300 200,400"/>
+  </g>
+
+  <!-- Lower Body -->
+  <g fill="url(#voidBody)" filter="url(#glitchDisplace)">
+    <path d="M100,360 Q110,430 80,480 Q50,450 70,360 Q80,340 100,360"/>
+    <path d="M180,360 Q170,430 200,480 Q230,450 210,360 Q200,340 180,360"/>
+  </g>
+
+  <!-- Floating fragments - trailing -->
+  <g fill="url(#voidBody)" opacity="0.7" filter="url(#glitchDisplace)">
+    <polygon points="320,80 350,100 330,130 300,110" transform="rotate(20 315 105)"/>
+    <polygon points="20,280 50,300 30,330 0,310" transform="rotate(-25 25 305)"/>
+    <polygon points="270,330 300,350 280,380 250,360" transform="rotate(15 265 355)"/>
+  </g>
+
+  <!-- Weak Point -->
+  <ellipse cx="140" cy="150" rx="18" ry="20" fill="url(#weakPoint)"/>
+  <ellipse cx="140" cy="150" rx="10" ry="12" fill="#00FFE5"/>
+  <ellipse cx="138" cy="147" rx="4" ry="4" fill="white" opacity="0.9"/>
+
+  <!-- Charge particles -->
+  <g fill="#FF006E" opacity="0.8">
+    <ellipse cx="140" cy="80" rx="5" ry="10" transform="rotate(-30 140 80)"/>
+    <ellipse cx="100" cy="150" rx="4" ry="8" transform="rotate(-45 100 150)"/>
+    <ellipse cx="180" cy="150" rx="4" ry="8" transform="rotate(45 180 150)"/>
+    <ellipse cx="80" cy="250" rx="5" ry="10" transform="rotate(-15 80 250)"/>
+    <ellipse cx="200" cy="250" rx="5" ry="10" transform="rotate(15 200 250)"/>
+  </g>
+
+  <g fill="#FB5607" opacity="0.7">
+    <circle cx="140" cy="300" r="4"/>
+    <circle cx="110" cy="350" r="3"/>
+    <circle cx="170" cy="350" r="3"/>
+  </g>
+</svg>

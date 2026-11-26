@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "units": {
+    "time": "seconds",
+    "position": "normalized_0_to_1",
+    "rotation": "degrees",
+    "scale": "multiplier"
+  },
+  "presets": [
+    {
+      "id": "walk-cycle-basic",
+      "category": "locomotion",
+      "loop": true,
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "contact"
+        },
+        {
+          "t": 0.25,
+          "pose": "down"
+        },
+        {
+          "t": 0.5,
+          "pose": "passing"
+        },
+        {
+          "t": 0.75,
+          "pose": "up"
+        },
+        {
+          "t": 1,
+          "pose": "contact"
+        }
+      ],
+      "notes": "Requires character-specific artwork/rig; not a universal rendered animation."
+    },
+    {
+      "id": "fade-in",
+      "category": "caption",
+      "loop": false,
+      "keyframes": [
+        {
+          "t": 0,
+          "opacity": 0
+        },
+        {
+          "t": 0.35,
+          "opacity": 1
+        }
+      ],
+      "easing": "ease-out"
+    },
+    {
+      "id": "scale-pop",
+      "category": "caption",
+      "loop": false,
+      "keyframes": [
+        {
+          "t": 0,
+          "scale": 0.82,
+          "opacity": 0
+        },
+        {
+          "t": 0.18,
+          "scale": 1.08,
+          "opacity": 1
+        },
+        {
+          "t": 0.3,
+          "scale": 1
+        }
+      ],
+      "easing": "back-out"
+    },
+    {
+      "id": "lower-third-slide",
+      "category": "caption",
+      "loop": false,
+      "keyframes": [
+        {
+          "t": 0,
+          "x": -0.08,
+          "opacity": 0
+        },
+        {
+          "t": 0.35,
+          "x": 0,
+          "opacity": 1
+        }
+      ],
+      "easing": "ease-out"
+    },
+    {
+      "id": "typewriter-reveal",
+      "category": "caption",
+      "loop": false,
+      "method": "character_reveal",
+      "notes": "Reveal duration follows text length and narration timing."
+    },
+    {
+      "id": "word-highlight",
+      "category": "caption",
+      "loop": false,
+      "method": "per_word_timing",
+      "notes": "Use narration chunk timing; do not invent word timestamps."
+    },
+    {
+      "id": "slow-camera-push",
+      "category": "camera",
+      "loop": false,
+      "keyframes": [
+        {
+          "t": 0,
+          "scale": 1
+        },
+        {
+          "t": 3,
+          "scale": 1.08
+        }
+      ],
+      "easing": "ease-in-out"
+    },
+    {
+      "id": "parallax-drift",
+      "category": "environment",
+      "loop": false,
+      "method": "layered_translation",
+      "notes": "Requires separated foreground/midground/background layers."
+    }
+  ]
+}

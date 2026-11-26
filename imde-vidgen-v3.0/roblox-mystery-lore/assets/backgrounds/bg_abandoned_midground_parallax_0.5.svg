@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2160" height="1920" viewBox="0 0 2160 1920" xmlns="http://www.w3.org/2000/svg">
+  <!-- Parallax depth 0.5 - Mid-ground: Lamp posts, fences, debris -->
+  <defs>
+    <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2A2A3E;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2A2A3E;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="0%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#FFA500;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Street lamps -->
+  <g fill="url(#metalGradient)">
+    <!-- Lamp 1 (foreground left) -->
+    <rect x="150" y="1000" width="8" height="500" rx="2"/>
+    <ellipse cx="154" cy="1000" rx="30" ry="20" fill="url(#lampGlow)"/>
+    <ellipse cx="154" cy="1000" rx="15" ry="10" fill="#FFD700" opacity="0.8"/>
+
+    <!-- Lamp 2 (center) -->
+    <rect x="980" y="1100" width="6" height="400" rx="2"/>
+    <ellipse cx="983" cy="1100" rx="25" ry="15" fill="url(#lampGlow)"/>
+    <ellipse cx="983" cy="1100" rx="12" ry="7" fill="#FFD700" opacity="0.7"/>
+
+    <!-- Lamp 3 (right) -->
+    <rect x="1800" y="1050" width="8" height="450" rx="2"/>
+    <ellipse cx="1804" cy="1050" rx="28" ry="18" fill="url(#lampGlow)"/>
+    <ellipse cx="1804" cy="1050" rx="14" ry="9" fill="#FFD700" opacity="0.75"/>
+  </g>
+
+  <!-- Chain link fence -->
+  <g stroke="#2A2A3E" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M0,1400 Q200,1300 400,1400 T800,1300 T1200,1400 T1600,1300 T2000,1400 T2160,1450"/>
+    <path d="M0,1450 Q200,1350 400,1450 T800,1350 T1200,1450 T1600,1350 T2000,1450 T2160,1500"/>
+    <g stroke-width="1">
+      <line x1="0" y1="1400" x2="0" y2="1600"/>
+      <line x1="200" y1="1300" x2="200" y2="1500"/>
+      <line x1="400" y1="1400" x2="400" y2="1600"/>
+      <line x1="600" y1="1300" x2="600" y2="1500"/>
+      <line x1="800" y1="1400" x2="800" y2="1600"/>
+      <line x1="1000" y1="1300" x2="1000" y2="1500"/>
+      <line x1="1200" y1="1400" x2="1200" y2="1600"/>
+      <line x1="1400" y1="1300" x2="1400" y2="1500"/>
+      <line x1="1600" y1="1400" x2="1600" y2="1600"/>
+      <line x1="1800" y1="1300" x2="1800" y2="1500"/>
+      <line x1="2000" y1="1400" x2="2000" y2="1600"/>
+      <line x1="2160" y1="1450" x2="2160" y2="1600"/>
+    </g>
+  </g>
+
+  <!-- Debris piles -->
+  <g fill="#1A1A2E" opacity="0.8">
+    <path d="M50,1500 Q100,1450 150,1500 Q120,1550 50,1500"/>
+    <path d="M1900,1500 Q1950,1450 2000,1500 Q1970,1550 1900,1500"/>
+    <path d="M600,1520 Q650,1480 700,1520 Q670,1560 600,1520"/>
+    <path d="M1300,1510 Q1350,1470 1400,1510 Q1370,1550 1300,1510"/>
+  </g>
+
+  <!-- Cracked concrete texture hints -->
+  <g stroke="#0F0F1A" stroke-width="1" opacity="0.3">
+    <path d="M100,1550 Q200,1500 300,1550"/>
+    <path d="M400,1580 Q500,1530 600,1580"/>
+    <path d="M700,1540 Q800,1590 900,1540"/>
+    <path d="M1000,1560 Q1100,1510 1200,1560"/>
+    <path d="M1300,1570 Q1400,1520 1500,1570"/>
+    <path d="M1600,1530 Q1700,1580 1800,1530"/>
+    <path d="M1900,1550 Q2000,1500 2100,1550"/>
+  </g>
+</svg>

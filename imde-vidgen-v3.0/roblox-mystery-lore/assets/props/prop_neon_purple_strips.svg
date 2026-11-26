@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2160" height="1920" viewBox="0 0 2160 1920" xmlns="http://www.w3.org/2000/svg">
+  <!-- Neon Purple Strips for Rift Lighting -->
+  <defs>
+    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7B2CBF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8338EC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7B2CBF;stop-opacity:1" />
+    </linearGradient>
+    <filter id="neonGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vertical strips on platforms -->
+  <g fill="url(#neonPurple)" filter="url(#neonGlow)" opacity="0.8">
+    <!-- Platform 1 edges -->
+    <rect x="200" y="800" width="4" height="50"/>
+    <rect x="396" y="800" width="4" height="50"/>
+
+    <!-- Platform 2 edges -->
+    <rect x="1000" y="600" width="4" height="50"/>
+    <rect x="1196" y="600" width="4" height="50"/>
+
+    <!-- Platform 3 edges -->
+    <rect x="1600" y="900" width="4" height="50"/>
+    <rect x="1796" y="900" width="4" height="50"/>
+
+    <!-- Central platform edges -->
+    <rect x="600" y="1200" width="4" height="100"/>
+    <rect x="1556" y="1200" width="4" height="100"/>
+    <rect x="600" y="1200" width="956" height="4"/>
+    <rect x="600" y="1296" width="956" height="4"/>
+
+    <!-- Platform 5 edges -->
+    <rect x="300" y="1500" width="4" height="50"/>
+    <rect x="496" y="1500" width="4" height="50"/>
+
+    <!-- Platform 6 edges -->
+    <rect x="1500" y="1400" width="4" height="50"/>
+    <rect x="1696" y="1400" width="4" height="50"/>
+  </g>
+
+  <!-- Horizontal accent lines -->
+  <g stroke="url(#neonPurple)" stroke-width="2" fill="none" filter="url(#neonGlow)" opacity="0.6">
+    <line x1="200" y1="800" x2="396" y2="800"/>
+    <line x1="200" y1="850" x2="396" y2="850"/>
+    <line x1="1000" y1="600" x2="1196" y2="600"/>
+    <line x1="1000" y1="650" x2="1196" y2="650"/>
+    <line x1="1600" y1="900" x2="1796" y2="900"/>
+    <line x1="1600" y1="950" x2="1796" y2="950"/>
+    <line x1="600" y1="1200" x2="1556" y2="1200"/>
+    <line x1="600" y1="1300" x2="1556" y2="1300"/>
+    <line x1="300" y1="1500" x2="496" y2="1500"/>
+    <line x1="300" y1="1550" x2="496" y2="1550"/>
+    <line x1="1500" y1="1400" x2="1696" y2="1400"/>
+    <line x1="1500" y1="1450" x2="1696" y2="1450"/>
+  </g>
+</svg>

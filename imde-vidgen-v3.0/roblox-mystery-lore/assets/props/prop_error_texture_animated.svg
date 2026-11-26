@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Error Texture - Animated Frames -->
+  <defs>
+    <linearGradient id="errorBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D0D0D;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Frame 1: ERROR text -->
+  <g id="frame1" opacity="1">
+    <rect width="200" height="200" fill="url(#errorBg)"/>
+    <text x="100" y="100" font-family="monospace" font-size="32" font-weight="bold"
+          fill="#FF006E" text-anchor="middle" dominant-baseline="middle">ERROR</text>
+    <text x="100" y="135" font-family="monospace" font-size="16"
+          fill="#FB5607" text-anchor="middle" dominant-baseline="middle">0x████████</text>
+  </g>
+
+  <!-- Frame 2: GLITCH text -->
+  <g id="frame2" opacity="0">
+    <rect width="200" height="200" fill="url(#errorBg)"/>
+    <text x="100" y="100" font-family="monospace" font-size="32" font-weight="bold"
+          fill="#7B2CBF" text-anchor="middle" dominant-baseline="middle">GLITCH</text>
+    <text x="100" y="135" font-family="monospace" font-size="16"
+          fill="#8338EC" text-anchor="middle" dominant-baseline="middle">0x▓▓▓▓▓▓▓▓</text>
+  </g>
+
+  <!-- Frame 3: CORRUPTED text -->
+  <g id="frame3" opacity="0">
+    <rect width="200" height="200" fill="url(#errorBg)"/>
+    <text x="100" y="100" font-family="monospace" font-size="28" font-weight="bold"
+          fill="#FF006E" text-anchor="middle" dominant-baseline="middle">CORRUPTED</text>
+    <text x="100" y="135" font-family="monospace" font-size="16"
+          fill="#FB5607" text-anchor="middle" dominant-baseline="middle">0x░░░░░░░░</text>
+  </g>
+
+  <!-- Frame 4: Glitch pattern -->
+  <g id="frame4" opacity="0">
+    <rect width="200" height="200" fill="url(#errorBg)"/>
+    <g fill="#7B2CBF" font-family="monospace" font-size="14" opacity="0.7">
+      <text x="20" y="30">█▓░▒█▓░▒█▓░▒</text>
+      <text x="20" y="50">▓░▒█▓░▒█▓░▒</text>
+      <text x="20" y="70">░▒█▓░▒█▓░▒█</text>
+      <text x="20" y="90">▒█▓░▒█▓░▒█▓</text>
+      <text x="20" y="110">█▓░▒█▓░▒█▓░</text>
+      <text x="20" y="130">▓░▒█▓░▒█▓░▒</text>
+      <text x="20" y="150">░▒█▓░▒█▓░▒█</text>
+      <text x="20" y="170">▒█▓░▒█▓░▒█▓</text>
+    </g>
+  </g>
+</svg>

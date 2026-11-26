@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "models": [],
+  "policy": "empty_until_locally_detected_and_tested",
+  "download_requires_user_approval": true
+}

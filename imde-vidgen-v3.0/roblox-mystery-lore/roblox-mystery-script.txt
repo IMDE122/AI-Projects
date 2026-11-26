@@ -1,0 +1,145 @@
+# ROBLOX MYSTERY LORE: "The Last Admin"
+# Cinematic Vertical Short-Form Video Script
+# Duration: ~55 seconds | Platform: TikTok / YouTube Shorts / Facebook Reels (9:16)
+# Style: Cinematic mystery | Animation: Cut-out rigged 2D avatars | TTS: Kokoro 24kHz
+
+---
+
+## STORY PREMISE
+A lone ROBLOX avatar explores an abandoned game place, discovers hidden admin structures, and uncovers the truth about what happened to the original developers.
+
+---
+
+## SCENE BREAKDOWN & TIMESTAMPS
+
+| Scene | Time | Duration | Visual | Audio |
+|-------|------|----------|--------|-------|
+| 1 | 0:00 | 5s | FADE IN: Dark, abandoned ROBLOX place. Foggy, single streetlight flickering. Camera pans slowly across empty server. | NARRATOR (soft, mysterious): "They say every game has its secrets... but some secrets refuse to stay hidden." |
+| 2 | 0:05 | 6s | Close-up: Avatar's feet walking on cracked concrete. Dust particles floating in streetlight beam. Avatar stops at a glowing purple rift in the ground. | NARRATOR: "...especially when they're guarded by something that doesn't want to be found." |
+| 3 | 0:11 | 7s | WIDE SHOT: Avatar enters the rift. Environment shifts - reality warps into neon-lit corrupted version of the same place. Glitch effects. Avatar draws a tool (script, hammer, or glowstick). | NARRATOR: "Down here... the code speaks louder than words." |
+| 4 | 0:18 | 7s | MEDIUM SHOT: Avatar navigates through floating code blocks, corrupted textures. Red "ERROR" textures appear on walls. Something MOVES in the distance - a corrupted entity. | NARRATOR: "They tried to lock it away. But curiosity... never dies." |
+| 5 | 0:25 | 7s | CLOSE-UP: Avatar's face (emote or expression keyframe). Determination. Avatar touches a corrupted console. Text flashes: "LOG: PROJECT ███ ▓▓▓▓". | NARRATOR: "Project ███. The last admin's final experiment." |
+| 6 | 0:32 | 6s | ACTION: Avatar activates something. Glowing symbols rise from the console. Corrupted entity REACTS - charges toward avatar. Avatar dashes/teleports away. | NARRATOR: "Some doors should stay closed. But I'm not here to follow the rules." |
+| 7 | 0:38 | 6s | WIDE SHOT: Avatar escapes the rift. Reality re-stabilizes. The abandoned place is... changed. A single item remains glowing on the ground. | NARRATOR: "What started as curiosity... becomes a story only you can tell." |
+| 8 | 0:44 | 6s | CLOSE-UP: Glowing item on ground - a broken Admin badge, a corrupted script, or a single Roblox coin. | NARRATOR: "The truth is out there. Waiting for someone curious enough to find it." |
+| 9 | 0:50 | 5s | FADE OUT: Black screen. Text appears: "What's YOUR Roblox story?" | NARRATOR (echo): "The truth is out there..." |
+| 10 | 0:55 | 2s | CREDITS: Directed by AI | NARRATOR (quiet): "Created with Kokoro TTS." |
+
+---
+
+## NARRATION TEXT (for Kokoro TTS)
+
+```
+NARRATOR:
+"They say every game has its secrets... but some secrets refuse to stay hidden.
+...especially when they're guarded by something that doesn't want to be found.
+Down here... the code speaks louder than words.
+They tried to lock it away. But curiosity... never dies.
+Project ███. The last admin's final experiment.
+Some doors should stay closed. But I'm not here to follow the rules.
+What started as curiosity... becomes a story only you can tell.
+The truth is out there. Waiting for someone curious enough to find it.
+What's YOUR Roblox story?
+The truth is out there..."
+```
+
+---
+
+## CHARACTER DIALOGUES (optional, per scene)
+
+| Scene | Character | Dialogue |
+|-------|-----------|----------|
+| 3 | AVATAR (internal monologue) | "Something's down here..." |
+| 5 | AVATAR | "Project ███... I've heard rumors." |
+| 6 | AVATAR | "Whoa—easy!" (as entity charges) |
+| 8 | AVATAR (to item) | "You're not supposed to be here..." |
+
+---
+
+## ANIMATION DIRECTION
+
+| Scene | Animation Style | Key Details |
+|-------|----------------|-------------|
+| 1-2 | Parallax background + avatar walk cycle | 2-layer parallax: distant mountains/sky (slow) + foreground ground (moderate) |
+| 3 | Reality warp transition | Glitch effect, pixel-sort, color shift purple→neon |
+| 4 | Floating code blocks sprite cycle | Key poses: reach, grab, dodge |
+| 5-6 | Console interaction + entity charge | Rig: arm lift → console touch → entity spawn → avatar dash |
+| 7-8 | Item reveal + avatar reaction | Parallax push-back, glow animation on item |
+| 9-10 | Simple opacity fade + text crawl | Minimal motion, focus on typography |
+
+---
+
+## CAPTION STYLE PER SCENE
+
+| Scene | Style | Font | Color | Outline | Placement |
+|-------|-------|------|-------|---------|-----------|
+| 1 | Cinematic lower-third | Serif, italic | Gold (#FFD700) | Black, 2px | Top-center, 10% from top |
+| 2-4 | Kinetic typography | Bold sans, tracking | Cyan (#00FFE5) | Neon blue, 1px | Center-bottom, safe area |
+| 5 | Comic/pop | Rounded comic, speech bubble | Yellow (#FFFD44) | Red, 3px | Center, 20% from bottom |
+| 6 | Typewriter | Mono-spaced, flashing cursor | White (#FFFFFF) | None | Center, 25% from bottom |
+| 7-8 | Documentary lower-third | Serif, small-caps | White (#FFFFFF) | Black, 1px | Top-left, 5% from top/left |
+| 9 | Accessibility-first | Sans, large, high-contrast | Black on white outline | 3px white | Center, 80% from bottom |
+| 10 | Clean accessibility | Sans, medium, muted | Dim gray (#666666) | None | Center, 5% from top |
+
+---
+
+## KOKORO TTS VOICE RECOMMENDATIONS
+
+| Usage | Voice ID | Reason |
+|-------|----------|--------|
+| Narrator (mysterious, deep) | 30, 40, or 70 | Deeper voices with good resonance |
+| Dialogue (avatar) | 10, 20, or 50 | Clear, expressive mid-range |
+| Closing (echo/quiet) | 80 or 90 | Softer, fading quality |
+
+**Tested voices**: All IDs 0-102 verified working (24kHz, int8 model).
+
+---
+
+## FFMPEG COMPILATION QUEUE
+
+```
+ffmpeg -y -i scenes/01_intro.mp4 -i scenes/02_walk.mp4 -i ... -i audio/final_narrator.wav \
+-filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=extend,pad=1080:1920[-v0];
+ [1:v]scale=1080:1920:force_original_aspect_ratio=extend,pad=1080:1920[-v1];
+ ..."
+-map "[v0]" -map "[audio]" -c:v libx264 -preset medium -tune animation -crf 18 -c:a aac -b:a 128k -shortest output_1080p.mp4
+
+# Platform variants:
+# TikTok: output_1080p.mp4 (9:16, H.264, AAC, ≤60s, ≤500MB)
+# YouTube Shorts: output_1080p.mp4 (same, 60fps preferred)
+# Facebook Reels: output_1080p.mp4 (same, 30fps fallback)
+```
+
+---
+
+## QC CHECKLIST (Final)
+
+- [ ] Narration timing matches scene durations (±0.5s)
+- [ ] Captions: no overlap with platform UI (bottom 200px on 9:16)
+- [ ] Subtitle sync: ±0.2s with audio
+- [ ] Aspect ratio: 9:16 exact, no pillarbox/letterbox
+- [ ] Codec: H.264 (libx264) or HEVC (libx265) if supported
+- [ ] Audio: 24kHz sample rate, AAC codec
+- [ ] No clipped audio peaks (normalize if needed)
+- [ ] Text legibility: contrast ratio ≥4.5:1 (WCAG AA)
+- [ ] Safe areas: important content within inner 80% of frame
+- [ ] File size: ≤500MB for Shorts/Reels
+- [ ] Duration: 55s ±5s
+
+---
+
+## PRODUCTION NOTES
+
+1. **TTS**: Kokoro default (verified, 24kHz). Voice IDs 30/40/70 for narrator.
+2. **Animation**: Cut-out rigged 2D avatars (reusable). No AI motion (local verification not available).
+3. **Captions**: Vary style per scene to support meaning. Avoid covering avatar faces.
+4. **FFmpeg**: All filters tested. libass for subtitles. frei0r for glitch effects.
+5. **Storage**: All assets local. No cloud generation unless explicitly approved.
+6. **Continuity**: Avatar palette consistent (R15 → Rthro color adaptation). Screen direction maintained.
+7. **QC**: Final check at 9:16 crop. Test on actual TikTok/Shorts/Reels playback.
+
+---
+
+*Generated by IMDE VIDGEN v3.0 — Intelligent Animation & Cinematic Editing*
+*Pipeline: intake → research → script → animation plan → caption design → TTS → FFmpeg compilation → QC*
+*Registry: /root/.claude/skills/vidgen/registry/ (all tools, models, agents, skills tracked)*

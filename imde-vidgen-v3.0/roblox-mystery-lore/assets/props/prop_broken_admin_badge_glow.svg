@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Broken Admin Badge - Glowing -->
+  <defs>
+    <linearGradient id="badgeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="badgeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:0" />
+    </radialGradient>
+    <filter id="badgeBlur">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer glow -->
+  <circle cx="75" cy="75" r="70" fill="url(#badgeGlow)" filter="url(#badgeBlur)"/>
+
+  <!-- Badge shape (shield) -->
+  <path d="M75,10 Q75,5 80,5 L130,30 Q145,45 130,75 Q130,105 100,135 L75,145 L50,135 Q20,105 20,75 Q5,45 20,30 L70,5 Q75,5 75,10"
+        fill="url(#badgeGold)" stroke="#B8860B" stroke-width="2"/>
+
+  <!-- Crack in badge -->
+  <path d="M75,145 Q75,120 50,90 Q60,70 80,80 Q100,70 110,90 Q85,120 75,145"
+        fill="none" stroke="#0D0D0D" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Admin symbol (Roblox-style R) -->
+  <text x="75" y="85" font-family="Arial Black, sans-serif" font-size="48" font-weight="bold"
+        fill="#0D0D0D" text-anchor="middle" dominant-baseline="middle">R</text>
+  <text x="75" y="85" font-family="Arial Black, sans-serif" font-size="48" font-weight="bold"
+        fill="#FFD700" text-anchor="middle" dominant-baseline="middle" opacity="0.7">R</text>
+
+  <!-- Glint -->
+  <ellipse cx="55" cy="55" rx="15" ry="8" fill="#FFFFFF" opacity="0.3" transform="rotate(-30 55 55)"/>
+</svg>

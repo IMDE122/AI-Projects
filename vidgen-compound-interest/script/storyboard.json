@@ -1,0 +1,53 @@
+{
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 5,
+      "duration": 5,
+      "narration": "Watch your money grow with the power of compound interest.",
+      "visual": "title_card",
+      "text": "Watch Your Money Grow"
+    },
+    {
+      "id": 2,
+      "start": 5,
+      "end": 12,
+      "duration": 7,
+      "narration": "A small seed investment grows like a tree. Each year, interest is added, and next year you earn interest on that interest too.",
+      "visual": "coin_to_tree",
+      "text": "Compound Interest"
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "end": 20,
+      "duration": 8,
+      "narration": "Your money makes money, and that money makes more money. This snowball effect is why starting early matters so much.",
+      "visual": "snowball",
+      "text": "Interest earns interest"
+    },
+    {
+      "id": 4,
+      "start": 20,
+      "end": 27,
+      "duration": 7,
+      "narration": "One thousand dollars at five percent becomes one thousand six hundred forty seven dollars in ten years. Without adding a single cent more.",
+      "visual": "chart",
+      "text": "$1,000 to $1,647"
+    },
+    {
+      "id": 5,
+      "start": 27,
+      "end": 30,
+      "duration": 3,
+      "narration": "Start today. Stay consistent. Let time do the work.",
+      "visual": "outro",
+      "text": "Start today. Stay consistent."
+    }
+  ],
+  "total_duration": 30,
+  "fps": 30,
+  "width": 720,
+  "height": 1280
+}
